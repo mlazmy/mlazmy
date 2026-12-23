@@ -91,11 +91,19 @@ html[lang=en] body{font-family:system-ui,'Segoe UI',Roboto,Arial,sans-serif}
 #matches{display:flex;flex-direction:column;gap:2px}
 #p2,.tabs{display:none!important}
 .bb{padding:8px 10px;border-radius:12px;margin-top:6px;white-space:pre-wrap;font-size:15px}.bb.u{background:rgba(99,102,241,.2)}.bb.a{background:var(--bg);border:1px solid var(--line)}
+
+.hero{position:relative}
+.chip{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));inset-inline-start:14px;border:1px solid rgba(255,255,255,.5);background:rgba(15,23,42,.5);color:#fff;border-radius:999px;padding:7px 14px;font:inherit;font-weight:700;cursor:pointer;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);max-width:70vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mx{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));inset-inline-end:14px;z-index:25;width:44px;height:44px;border-radius:50%;border:0;background:rgba(0,0,0,.65);color:#fff;font-size:20px;cursor:pointer}
+.card2 label{display:block;margin-top:8px;color:var(--muted);font-size:14px}
+.card2 input{width:100%;font:inherit;padding:9px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--text);margin:4px 0}
+.card2 .btn{margin-top:10px;width:100%}
+.kv{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:9px 0}.kv span{color:var(--muted)}.kv b{text-align:end}
 </style>
 </head>
 <body>
 <div id='bg'><svg viewBox='0 0 1600 900' preserveAspectRatio='xMidYMid slice' xmlns='http://www.w3.org/2000/svg'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#1e1b4b'/><stop offset='.55' stop-color='#4338ca'/><stop offset='1' stop-color='#0e7490'/></linearGradient><radialGradient id='gl'><stop offset='0' stop-color='#fde68a' stop-opacity='.55'/><stop offset='1' stop-color='#fde68a' stop-opacity='0'/></radialGradient></defs><rect width='1600' height='900' fill='url(#g)'/><circle cx='1230' cy='250' r='260' fill='url(#gl)'/><g fill='#fff' opacity='.7'><circle cx='140' cy='120' r='3'/><circle cx='420' cy='70' r='2'/><circle cx='760' cy='140' r='3'/><circle cx='980' cy='60' r='2'/><circle cx='1450' cy='110' r='3'/><circle cx='300' cy='260' r='2'/></g><g direction='ltr' fill='#fff' opacity='.2' font-family='Georgia,serif' font-size='54'><text x='120' y='330'>∑</text><text x='560' y='200'>π</text><text x='1380' y='450'>√x</text><text x='900' y='330'>E=mc²</text><text x='160' y='560'>∫dx</text><text x='1000' y='170'>A+B</text></g><g transform='translate(1230 250)'><circle r='46' fill='#fde68a'/><rect x='-18' y='44' width='36' height='28' rx='6' fill='#cbd5e1'/><path d='M0-80V-60M-70-40L-55-30M70-40L55-30' stroke='#fde68a' stroke-width='6' stroke-linecap='round'/></g><g transform='translate(330 380)'><polygon points='0,-50 130,0 0,50 -130,0' fill='#0f172a'/><path d='M-70 28V80Q0 115 70 80V28L0 55Z' fill='#1e293b'/><path d='M130 0V70' stroke='#fbbf24' stroke-width='6'/><circle cx='130' cy='76' r='9' fill='#fbbf24'/></g><rect y='720' width='1600' height='180' fill='#0f172a'/><rect y='720' width='1600' height='10' fill='#fbbf24' opacity='.5'/><g transform='translate(800 700)'><path d='M0 0Q-170 -40 -330 0V-30Q-170 -80 0 -40Z' fill='#f8fafc'/><path d='M0 0Q170 -40 330 0V-30Q170 -80 0 -40Z' fill='#e2e8f0'/><path d='M-330 0Q-170 -40 0 0Q170 -40 330 0V18Q170 -22 0 18Q-170 -22 -330 18Z' fill='#6366f1'/></g><g transform='translate(1250 720)'><rect x='-140' y='-44' width='280' height='44' rx='6' fill='#ef4444'/><rect x='-120' y='-90' width='250' height='46' rx='6' fill='#10b981'/><rect x='-130' y='-134' width='260' height='44' rx='6' fill='#f59e0b'/><rect x='-110' y='-176' width='230' height='42' rx='6' fill='#3b82f6'/></g><g transform='translate(330 720)'><rect x='-120' y='-48' width='240' height='48' rx='6' fill='#8b5cf6'/><rect x='-100' y='-94' width='210' height='46' rx='6' fill='#06b6d4'/></g><g transform='translate(560 660) rotate(-20)'><rect width='200' height='18' rx='3' fill='#fbbf24'/><polygon points='200,0 235,9 200,18' fill='#fde68a'/><rect width='24' height='18' rx='3' fill='#f472b6'/></g></svg></div><div id='blur'></div>
-<header class="hero"><h1 data-i="welcome"></h1><p data-i="welcomeSub"></p></header>
+<header class="hero"><button class="chip hide" id="stuChip"></button><h1 data-i="welcome"></h1><p data-i="welcomeSub"></p></header>
 <main class="wrap">
   <section class="panel" id="home">
     <div class="tip"><span class="tipic">💡</span><div class="tipbody"><b data-i="tipTitle"></b><p id="tipText"></p></div><button class="tipbtn" id="tipNext">↻</button></div>
@@ -124,13 +132,14 @@ html[lang=en] body{font-family:system-ui,'Segoe UI',Roboto,Arial,sans-serif}
 </main>
 <footer data-i="footer"></footer>
 
-<div class="modal hide" id="modal"><div class="wide">
+<div class="modal hide" id="modal"><button class="mx" id="mX">✕</button><div class="wide">
   <h2 id="mTitle"></h2>
   <p class="sub" id="mMeta"></p>
   <div id="mBody"></div>
   <button class="btn" id="mClose" data-i="close"></button>
 </div></div>
 
+<div class="modal hide" id="cardModal"><button class="mx" id="cX">✕</button><div><div id="cBody" class="card2"></div></div></div>
 <button class="fab" id="fab"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
 <div class="ai hide" id="ai">
   <div class="aih"><b>💬 <span data-i="assistant"></span></b><button class="x" id="aiX">✕</button></div>
@@ -325,7 +334,7 @@ function showBody(x){var b=$('mBody');b.innerHTML='';
   x.c.forEach(function(h,i){var d=document.createElement('div');d.className='pg';d.innerHTML=h+'<div class="pn">'+(i+1)+' / '+x.c.length+'</div>';b.appendChild(d)})}
  else if(x.a){var a=document.createElement('a');a.className='btn';a.style.display='inline-block';a.href=x.a;a.target='_blank';a.rel='noopener';a.textContent=tx('openPdf');b.appendChild(a);var fr=document.createElement('iframe');fr.src=x.a;fr.style.cssText='width:100%;height:65vh;border:0;margin-top:10px;border-radius:8px;background:#fff';b.appendChild(fr)}
  else{var p=document.createElement('p');p.textContent=tx('noFile');b.appendChild(p)}}
-function openH(si,x){markRead(si,x);$('mTitle').textContent=ht(x);$('mMeta').textContent=sn(data[si])+' · '+tx('pages').replace('{n}',x.p);showBody(x);$('modal').classList.remove('hide');$('modal').firstChild.scrollTop=0}
+function openH(si,x){markRead(si,x);$('mTitle').textContent=ht(x);$('mMeta').textContent=sn(data[si])+' · '+tx('pages').replace('{n}',x.p);showBody(x);$('modal').classList.remove('hide');$('modal').querySelector('.wide').scrollTop=0}
 var HCSS='body{font-family:Tahoma,Arial,sans-serif;margin:0;background:#eee;color:#111;line-height:1.9;font-size:16px}.pg{box-sizing:border-box;width:210mm;min-height:297mm;margin:10px auto;padding:16mm;background:#fff;page-break-after:always}.pg:last-child{page-break-after:auto}h3{margin:0 0 10px;color:#3730a3;border-bottom:3px solid #6366f1;padding-bottom:6px}h4{margin:14px 0 4px}.m{direction:ltr;unicode-bidi:isolate;display:inline-block}.ex{background:#eef2ff;border-right:4px solid #6366f1;padding:6px 10px;border-radius:6px}.sol{background:#ecfdf5;border:1px solid #10b981;padding:8px 12px;border-radius:8px;margin-top:12px}.tb{border-collapse:collapse;width:100%}.tb td,.tb th{border:1px solid #999;padding:5px 8px;text-align:center}.tb th{background:#e0e7ff}.bar{text-align:center;padding:10px}.bar button{font:inherit;padding:8px 20px;border:0;border-radius:8px;background:#4f46e5;color:#fff;cursor:pointer}.pn{text-align:center;color:#666;font-size:13px;margin-top:10px}@media print{body{background:#fff}.bar{display:none}.pg{margin:0;width:auto;min-height:0;padding:0}}@page{size:A4;margin:14mm}';
 function fileHtml(x){return '<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>'+esc(ht(x))+'</title><style>'+HCSS+'</style></head><body><div class="bar"><button onclick="window.print()">🖨️ طباعة / Print</button></div>'+x.c.map(function(h,i){return '<div class="pg">'+h+'<div class="pn">'+(i+1)+' / '+x.c.length+'</div></div>'}).join('')+'</body></html>'}
 var dlS=null;
@@ -379,7 +388,7 @@ addT('tooBig','الملف أكبر من 12 ميغابايت','فایلەکە ل�
 addT('onlyPdf','اختر ملف PDF','فایلی PDF هەڵبژێرە','Choose a PDF file');
 function errMsg(r){var e=r&&r.error;return e==='bad'?tx('codeBad'):e==='locked'?tx('locked'):e==='net'?tx('netErr'):e==='toobig'?tx('tooBig'):e==='notpdf'||e==='nofile'?tx('onlyPdf'):tx('errG')+(e?' ['+e+']':'')}
 async function api(b){try{var r=await fetch(ADMIN_URL,{method:'POST',body:JSON.stringify(Object.assign({code:admCode},b))});return await r.json()}catch(e){return {ok:false,error:'net'}}}
-function updAdm(){$('admSec').classList.toggle('hide',!ADM_ON);$('admOpen').textContent=admin2?tx('logout'):tx('adminLogin');$('adminBtn').classList.toggle('hide',!admin2);if(!admin2)$('adminBox').classList.add('hide');if(cur!==null)render()}
+function updAdm(){$('admSec').classList.toggle('hide',!ADM_ON);$('admOpen').textContent=admin2?tx('logout'):tx('adminLogin');$('adminBtn').classList.toggle('hide',!admin2);if(!admin2)$('adminBox').classList.add('hide');updChip();if(cur!==null)render()}
 var _al=applyLang;applyLang=function(){_al();updAdm()};
 $('admOpen').onclick=function(){if(admin2){admin2=false;admCode='';updAdm()}else $('admBox').classList.toggle('hide')};
 $('admGo').onclick=async function(){admCode=$('admCode').value;$('admGo').disabled=true;var r=await api({action:'check'});$('admGo').disabled=false;if(r.ok){admin2=true;$('admCode').value='';$('admBox').classList.add('hide');$('set').classList.add('hide');updAdm()}else{admCode='';toast(errMsg(r))}};
@@ -404,6 +413,40 @@ $('ask').onclick=async function(){
  if(r.ok){b.textContent=r.text;hist.push({role:'assistant',content:r.text})}
  else{hist.pop();if(r.error==='noai'){aiOff=true;b.previousSibling&&b.previousSibling.remove();b.remove();showMatches(q,true)}else b.textContent=chatErr(r.error)}
 };
+addT('stuCard','بطاقة الطالب','کارتی خوێندکار','Student card');
+addT('stuName','اسم الطالب','ناوی خوێندکار','Student name');
+addT('stuGrade','الصف','پۆل','Grade');
+addT('stuSection','الشعبة','شعبە','Section');
+addT('stuSchool','المدرسة','قوتابخانە','School');
+addT('stuPartners','المشاركون معه','هاوبەشەکانی','Worked with');
+addT('stuP','اسم المشارك','ناوی هاوبەش','Partner name');
+addT('save','حفظ','پاشەکەوتکردن','Save');
+addT('addCard','👤 إضافة بطاقة الطالب','👤 زیادکردنی کارتی خوێندکار','👤 Add student card');
+addT('saved','تم الحفظ','پاشەکەوت کرا','Saved');
+var profile={};
+function updChip(){var c=$('stuChip'),n=(profile.name||'').trim();c.classList.toggle('hide',!n&&!admin2);c.textContent=n?'👤 '+n:tx('addCard')}
+function kv(l,v){var d=document.createElement('div');d.className='kv';var a=document.createElement('span');a.textContent=l;var b=document.createElement('b');b.textContent=v||'—';d.appendChild(a);d.appendChild(b);return d}
+function openCard(){
+ var b=$('cBody');b.innerHTML='';var h=document.createElement('h2');h.textContent=tx('stuCard');b.appendChild(h);
+ var f=[['name','stuName'],['grade','stuGrade'],['section','stuSection'],['school','stuSchool']];
+ if(admin2){
+  f.forEach(function(a){var l=document.createElement('label');l.textContent=tx(a[1]);var i=document.createElement('input');i.id='pf_'+a[0];i.value=profile[a[0]]||'';b.appendChild(l);b.appendChild(i)});
+  var l2=document.createElement('label');l2.textContent=tx('stuPartners');b.appendChild(l2);
+  [1,2,3].forEach(function(n){var i=document.createElement('input');i.id='pf_p'+n;i.placeholder=tx('stuP')+' '+n;i.value=profile['p'+n]||'';b.appendChild(i)});
+  var sv=document.createElement('button');sv.className='btn';sv.textContent=tx('save');sv.onclick=saveProfile;b.appendChild(sv)
+ }else{
+  f.forEach(function(a){b.appendChild(kv(tx(a[1]),profile[a[0]]))});
+  b.appendChild(kv(tx('stuPartners'),[profile.p1,profile.p2,profile.p3].filter(function(x){return x}).join(' ، ')))
+ }
+ $('cardModal').classList.remove('hide')}
+async function saveProfile(){var p={};['name','grade','section','school','p1','p2','p3'].forEach(function(k){p[k]=$('pf_'+k).value.trim()});var r=await api({action:'profile_set',profile:p});if(r.ok){profile=p;updChip();toast(tx('saved'));$('cardModal').classList.add('hide')}else toast(errMsg(r))}
+$('stuChip').onclick=openCard;
+$('mX').onclick=function(){$('modal').classList.add('hide')};
+$('cX').onclick=function(){$('cardModal').classList.add('hide')};
+['modal','cardModal'].forEach(function(id){$(id).addEventListener('click',function(e){if(e.target.id===id)$(id).classList.add('hide')})});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){['modal','cardModal','ai','set'].forEach(function(i){$(i).classList.add('hide')})}});
+document.addEventListener('click',function(e){if(!e.target.closest('#ai,#fab,#set,#gear')){$('ai').classList.add('hide');$('set').classList.add('hide')}},true);
+var _oh=openH;openH=function(a,b){_oh(a,b);$('ai').classList.add('hide')};
 async function delH(x){var r=await api({action:'delete',id:x.id});if(r.ok){data.forEach(function(sj){sj.h=sj.h.filter(function(z){return z!==x})});home();if(cur!==null)render()}else toast(errMsg(r))}
 $('addBtn').onclick=async function(){
  var ti=$('nTitle').value.trim(),f=$('nFile').files[0];
@@ -426,7 +469,7 @@ function fileId(v){v=(v||'').trim();var m=v.match(/\/d\/([\w-]+)/)||v.match(/[?&
 addH(typeof HANDOUTS!=='undefined'?HANDOUTS:[],0);
 function loadRows(rows){var list=[];rows.forEach(function(c){var k=subjKey(c[0]),ti=String(c[1]||'').trim();if(!k||!ti)return;list.push({sub:k,t:{ar:ti,ckb:String(c[2]||'').trim()||ti,en:String(c[3]||'').trim()||ti},p:parseInt(c[4])||0,drive:fileId(String(c[5]||''))||null,rem:true})});addH(list,1000);home();if(cur!==null&&!$('subject').classList.contains('hide'))render()}
 var LIST=(typeof SHEET_URL!=='undefined'&&SHEET_URL)?SHEET_URL:(ADM_ON?ADMIN_URL+'?action=list':'');
-if(LIST){fetch(LIST).then(function(r){return r.text()}).then(function(t){var rows;try{rows=JSON.parse(t).rows||[]}catch(e){rows=csvRows(t).slice(1)}loadRows(rows)}).catch(function(){})}
+if(LIST){fetch(LIST).then(function(r){return r.text()}).then(function(t){var rows;try{var jj=JSON.parse(t);rows=jj.rows||[];if(jj.profile){profile=jj.profile;updChip()}}catch(e){rows=csvRows(t).slice(1)}loadRows(rows)}).catch(function(){})}
 setTheme(theme);applyLang();
 </script>
 </body>
