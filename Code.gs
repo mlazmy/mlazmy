@@ -114,7 +114,9 @@ function chat_(d) {
 function doGet(e) {
   if (e && e.parameter && e.parameter.action === 'list') {
     var rows = sheet_().getDataRange().getValues().slice(1).filter(function (r) { return String(r[1]).trim(); });
-    return out_({ ok: true, rows: rows });
+    var pr = {};
+    try { pr = JSON.parse(PropertiesService.getScriptProperties().getProperty('PROFILE') || '{}'); } catch (x) {}
+    return out_({ ok: true, rows: rows, profile: pr });
   }
   return out_({ ok: true });
 }
@@ -160,6 +162,12 @@ function doPost(e) {
         }
       }
       return out_({ ok: false, error: 'notfound' });
+    }
+    if (d.action === 'profile_set') {
+      var src = d.profile || {}, pr2 = {};
+      ['name', 'grade', 'section', 'school', 'p1', 'p2', 'p3'].forEach(function (k) { pr2[k] = clean_(src[k]); });
+      PropertiesService.getScriptProperties().setProperty('PROFILE', JSON.stringify(pr2));
+      return out_({ ok: true });
     }
     return out_({ ok: false, error: 'bad_action' });
   } finally {
