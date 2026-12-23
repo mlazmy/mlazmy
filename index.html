@@ -90,6 +90,7 @@ html[lang=en] body{font-family:system-ui,'Segoe UI',Roboto,Arial,sans-serif}
 .pn{text-align:center;color:var(--muted);font-size:13px;margin-top:10px}
 #matches{display:flex;flex-direction:column;gap:2px}
 #p2,.tabs{display:none!important}
+.bb{padding:8px 10px;border-radius:12px;margin-top:6px;white-space:pre-wrap;font-size:15px}.bb.u{background:rgba(99,102,241,.2)}.bb.a{background:var(--bg);border:1px solid var(--line)}
 </style>
 </head>
 <body>
@@ -132,10 +133,10 @@ html[lang=en] body{font-family:system-ui,'Segoe UI',Roboto,Arial,sans-serif}
 
 <button class="fab" id="fab"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
 <div class="ai hide" id="ai">
-  <div class="aih"><b>🔍 <span data-i="assistant"></span></b><button class="x" id="aiX">✕</button></div>
+  <div class="aih"><b>💬 <span data-i="assistant"></span></b><button class="x" id="aiX">✕</button></div>
   <div class="tabs"><button class="tab on" id="t1" data-i="tabAsk"></button><button class="tab" id="t2" data-i="tabQuiz"></button></div>
   <div class="aib" id="p1">
-    <div id="matches"></div><div class="ans" id="ans"></div>
+    <div class="ans" id="ans"></div><div id="matches"></div><div id="log"></div>
     <div class="row"><input id="q" data-p="askPh"><button class="btn" id="ask" data-i="send"></button></div>
   </div>
   <div class="aib hide" id="p2">
@@ -305,12 +306,18 @@ var STOP=['كيف','شنو','شلون','اريد','ممكن','عن','على','ا
 function esc(t){return String(t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function plain(h){return h.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ')}
 function norm(t){return t.toLowerCase().replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي')}
+function stem(w){return w.replace(/^(وال|بال|كال|فال|لل|ال)/,'')}
+function bgm(t){var a=[];for(var i=0;i<t.length-1;i++)a.push(t.substr(i,2));return a}
+function dice(a,b){var x=bgm(a),y=bgm(b);if(!x.length||!y.length)return 0;var c=0,u=y.slice();x.forEach(function(g){var i=u.indexOf(g);if(i>=0){c++;u.splice(i,1)}});return 2*c/(x.length+y.length)}
+function near(w,t){if(t.indexOf(w)>=0||(t.length>=3&&w.indexOf(t)>=0))return true;if(w.length<3||t.length<3)return false;var d=dice(w,t);return d>=.6||(d>=.4&&w[0]===t[0])}
+function toks(t){return norm(t).split(/[^\u0600-\u06FFa-z0-9]+/).map(stem).filter(function(x){return (x.length>=3||/\d/.test(x))&&STOP.indexOf(x)<0})}
+function uniq(a){return a.filter(function(x,i){return a.indexOf(x)===i})}
 function search(q){
- var ws=norm(q).split(/[^\u0600-\u06FFa-z0-9]+/).filter(function(w){return w.length>=3&&STOP.indexOf(w)<0});var res=[];if(!ws.length)return res;
+ var ws=uniq(toks(q)),res=[];if(!ws.length)return res;
  data.forEach(function(sj,si){sj.h.forEach(function(x){
-  var tt=norm(Object.keys(T).map(function(l){return T[l].s[sj.k]+' '+(x.t&&typeof x.t==='object'?(x.t[l]||''):(x.t||T[l].h[x.k]))}).join(' '));
-  var bd=x.c?norm(plain(x.c.join(' '))):'';var sc=0;
-  ws.forEach(function(w){if(tt.indexOf(w)>=0)sc+=3;if(bd.indexOf(w)>=0)sc+=1});
+  var tt=uniq(toks(Object.keys(T).map(function(l){return T[l].s[sj.k]+' '+(x.t&&typeof x.t==='object'?(x.t[l]||''):(x.t||T[l].h[x.k]))}).join(' ')));
+  var bd=x.c?(x._bt||(x._bt=uniq(toks(plain(x.c.join(' ')))))):[];var sc=0;
+  ws.forEach(function(w){if(tt.some(function(t){return near(w,t)}))sc+=3;if(bd.some(function(t){return near(w,t)}))sc+=1});
   if(sc)res.push({s:si,x:x,sc:sc})})});
  res.sort(function(a,b){return b.sc-a.sc});return res.slice(0,3)}
 function showBody(x){var b=$('mBody');b.innerHTML='';
@@ -377,6 +384,26 @@ var _al=applyLang;applyLang=function(){_al();updAdm()};
 $('admOpen').onclick=function(){if(admin2){admin2=false;admCode='';updAdm()}else $('admBox').classList.toggle('hide')};
 $('admGo').onclick=async function(){admCode=$('admCode').value;$('admGo').disabled=true;var r=await api({action:'check'});$('admGo').disabled=false;if(r.ok){admin2=true;$('admCode').value='';$('admBox').classList.add('hide');$('set').classList.add('hide');updAdm()}else{admCode='';toast(errMsg(r))}};
 $('admCode').onkeydown=function(e){if(e.key==='Enter')$('admGo').click()};
+addT('assistant','مساعد الدراسة','یاریدەدەری خوێندن','Study Assistant');
+addT('askHint','اسألني عن أي درس، أو اطلب مني أختبرك. مثال: «اختبرني بالرياضيات».','لەبارەی هەر وانەیەکەوە بپرسە، یان داوا بکە تاقیت بکەمەوە. نموونە: «تاقیم بکەرەوە لە بیرکاری».','Ask me about any lesson, or ask me to quiz you. Example: “Quiz me on math”.');
+addT('chatLimit','وصلت للحد المسموح حاليًا، جرّب بعد قليل.','گەیشتیتە سنووری ڕێگەپێدراو، دواتر هەوڵبدەرەوە.','You have reached the current limit, please try again later.');
+var hist=[],aiOff=!ADM_ON,cid=(function(){try{var v=localStorage.getItem('cid');if(!v){v=Math.random().toString(36).slice(2)+Date.now().toString(36);localStorage.setItem('cid',v)}return v}catch(e){return 'x'+Math.random().toString(36).slice(2)}})();
+function bubble(c,t){var d=document.createElement('div');d.className='bb '+c;d.textContent=t;$('log').appendChild(d);d.scrollIntoView({block:'nearest'});return d}
+function showMatches(q,fb){var m=search(q),mb=$('matches');mb.innerHTML='';if(!m.length&&!fb)return m;
+ var lab=document.createElement('b');lab.textContent=m.length?tx('found'):tx('noMatch');mb.appendChild(lab);
+ if(m.length)m.forEach(function(r){var b=document.createElement('button');b.className='opt';b.textContent=sn(data[r.s])+' – '+ht(r.x);b.onclick=function(){openH(r.s,r.x)};mb.appendChild(b)});
+ else data.forEach(function(sj,k){var b=document.createElement('button');b.className='opt';b.textContent=sn(sj)+' ('+sj.h.length+')';b.onclick=function(){$('ai').classList.add('hide');open_(k)};mb.appendChild(b)});
+ return m}
+function chatErr(e){return e==='ratelimit'||e==='daily'||e==='ai_429'?tx('chatLimit'):e==='net'?tx('netErr'):tx('errG')+' ['+e+']'}
+$('ask').onclick=async function(){
+ var q=$('q').value.trim();if(!q)return;$('q').value='';
+ var m=showMatches(q,aiOff);if(aiOff)return;
+ bubble('u',q);var b=bubble('a',tx('thinking'));hist.push({role:'user',content:q});
+ var cx=ctxOf(m),r;
+ try{var rs=await fetch(ADMIN_URL,{method:'POST',body:JSON.stringify({action:'chat',cid:cid,lang:lang,ctx:'Handouts on the site:\n'+catalog()+(cx?'\n\nText of relevant handouts:\n'+cx:''),messages:hist.slice(-10)})});r=await rs.json()}catch(e){r={ok:false,error:'net'}}
+ if(r.ok){b.textContent=r.text;hist.push({role:'assistant',content:r.text})}
+ else{hist.pop();if(r.error==='noai'){aiOff=true;b.previousSibling&&b.previousSibling.remove();b.remove();showMatches(q,true)}else b.textContent=chatErr(r.error)}
+};
 async function delH(x){var r=await api({action:'delete',id:x.id});if(r.ok){data.forEach(function(sj){sj.h=sj.h.filter(function(z){return z!==x})});home();if(cur!==null)render()}else toast(errMsg(r))}
 $('addBtn').onclick=async function(){
  var ti=$('nTitle').value.trim(),f=$('nFile').files[0];
