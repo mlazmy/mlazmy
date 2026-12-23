@@ -3,7 +3,7 @@
    1) رابط لوحة المشرف (Google Apps Script) — الصقه بين العلامتين ' ':
       من بعدها تظهر "دخول المشرف" داخل ⚙️ الإعدادات، وتضيف الملازم من الموقع مباشرة.
 */
-var ADMIN_URL='';
+var ADMIN_URL='https://script.google.com/macros/s/AKfycbwLZLFtKIWSpEpaVcRUEsaJ61YmVL8u7OgYktFvJfDk-fRJt-DTNybkr-goA5QQVj79/exec';
 
 /* 2) (اختياري) رابط جدول منشور CSV بدل الاعتماد على لوحة المشرف للقراءة */
 var SHEET_URL='';
