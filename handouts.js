@@ -15,3 +15,4 @@ var HANDOUTS=[
   // {sub:'eng', t:'ملزمة القواعد الأساسية', p:3, drive:'FILE_ID'},
   // {sub:'math', t:{ar:'ملزمة التفاضل', ckb:'مەلزەمەی دیفرانسیال', en:'Differentiation'}, p:42, file:'pdfs/math-diff.pdf'},
 ];
+var GRADES_ON=true;
