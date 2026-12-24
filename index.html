@@ -101,6 +101,7 @@ html[lang=en] body{font-family:system-ui,'Segoe UI',Roboto,Arial,sans-serif}
 .kv{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:9px 0}.kv span{color:var(--muted)}.kv b{text-align:end}
 
 .set{max-height:80vh;overflow:auto}
+.gnote{background:rgba(245,158,11,.16);border:1px solid #f59e0b;border-radius:10px;padding:6px 10px;margin:6px 0 10px;font-size:14px;text-align:start}
 .seg.w{flex-wrap:wrap}.seg.w button{flex:1 1 45%}
 .admin select{font:inherit;padding:9px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--text);margin:4px 0;width:100%}
 .modal>div.wide{max-width:920px}
@@ -158,7 +159,7 @@ html[lang=en] body{font-family:system-ui,'Segoe UI',Roboto,Arial,sans-serif}
   <button class="btn" id="mClose" data-i="close"></button>
 </div></div>
 
-<div class="modal hide" id="gradeModal"><div style="text-align:center"><h2 data-i="gradeQ"></h2><p class="sub" data-i="gradeHint"></p><div id="gradeBtns"></div></div></div>
+<div class="modal hide" id="gradeModal"><div style="text-align:center"><h2 data-i="gradeQ"></h2><p class="sub" data-i="gradeHint"></p><p class="gnote" data-i="gradeNote"></p><div id="gradeBtns"></div></div></div>
 <div class="modal hide" id="cardModal"><button class="mx" id="cX">✕</button><div><div id="cBody" class="card2"></div></div></div>
 <button class="fab" id="fab"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
 <div class="ai hide" id="ai">
@@ -182,7 +183,7 @@ html[lang=en] body{font-family:system-ui,'Segoe UI',Roboto,Arial,sans-serif}
   <div class="seg"><button data-l="ar">العربية</button><button data-l="ckb">کوردی</button><button data-l="en">English</button></div>
   <h3 data-i="theme" style="font-size:14px;color:var(--muted)"></h3>
   <div class="seg"><button data-t="light" id="bL"></button><button data-t="dark" id="bD"></button></div>
-  <div id="gradeSec" class="hide"><h3 data-i="stuGrade" style="font-size:14px;color:var(--muted)"></h3><div class="seg w" id="gradeSeg"></div></div>
+  <div id="gradeSec" class="hide"><h3 data-i="stuGrade" style="font-size:14px;color:var(--muted)"></h3><p class="gnote" data-i="gradeNote"></p><div class="seg w" id="gradeSeg"></div></div>
   <div id="admSec" class="hide"><button class="btn ghost" id="admOpen" style="width:100%"></button><div id="admBox" class="hide" style="margin-top:8px"><input id="admCode" type="password" autocomplete="off" data-p="codePh" style="width:100%;font:inherit;padding:9px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--text)"><button class="btn" id="admGo" data-i="enter" style="margin-top:6px;width:100%"></button></div></div>
 </div>
 
@@ -437,7 +438,7 @@ $('ask').onclick=async function(){
 addT('stuCard','بطاقة الطالب','کارتی خوێندکار','Student card');
 addT('stuName','اسم الطالب','ناوی خوێندکار','Student name');
 addT('stuGrade','الصف','پۆل','Grade');
-addT('stuSection','الشعبة','شعبە','Section');
+addT('stuSection','الشعبة','هۆبە','Section');
 addT('stuSchool','المدرسة','قوتابخانە','School');
 addT('stuPartners','المشاركون معه','هاوبەشەکانی','Worked with');
 addT('stuP','اسم المشارك','ناوی هاوبەش','Partner name');
@@ -469,6 +470,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'){['modal','c
 document.addEventListener('click',function(e){if(!e.target.closest('#ai,#fab,#set,#gear')){$('ai').classList.add('hide');$('set').classList.add('hide')}},true);
 var _oh=openH;openH=function(a,b){_oh(a,b);$('ai').classList.add('hide')};
 addT('stuTeacher','اسم المعلم','ناوی مامۆستا','Teacher name');
+addT('gradeNote','ملاحظة: الصفوف (الرابع والخامس والسادس) كلها علمي، وليست أدبي.','تێبینی: پۆلەکان (چوارەم، پێنجەم و شەشەم) هەموویان زانستین، نەک ئەدەبی.','Note: all grades (4th, 5th and 6th) are the scientific branch, not literary.');
 addT('gradeQ','أي صف أنت؟','تۆ لە کام پۆلیت؟','Which grade are you in?');
 addT('gradeHint','نعرض لك ملازم صفك. تقدر تغيّره من الإعدادات.','مەلزەمەکانی پۆلەکەت پیشان دەدەین. دەتوانیت لە ڕێکخستنەکان بیگۆڕیت.','We show you your grade’s handouts. You can change this in Settings.');
 addT('guestBtn','أكمل كضيف','وەک میوان بەردەوام بە','Continue as guest');
@@ -477,7 +479,7 @@ addT('loadingPdf','جاري تحميل الملزمة...','خەریکی بارک
 addT('slowPdf','تأخر التحميل؟ اضغط «فتح بنافذة جديدة» بالأعلى','درەنگ بوو؟ کلیک لە «کردنەوە لە پەنجەرەیەکی نوێ» بکە','Taking long? Press “Open in new tab” above');
 addT('openTab','↗ فتح بنافذة جديدة','↗ کردنەوە لە پەنجەرەیەکی نوێ','↗ Open in new tab');
 var BETA=/[?&]beta=1/.test(location.search)||(typeof GRADES_ON!=='undefined'&&!!GRADES_ON);
-var GRADES=[{k:'g4',ar:'الرابع الإعدادي',ckb:'چوارەمی ئامادەیی',en:'4th Preparatory'},{k:'g5',ar:'الخامس الإعدادي',ckb:'پێنجەمی ئامادەیی',en:'5th Preparatory'}];
+var GRADES=[{k:'g4',ar:'الرابع الإعدادي',ckb:'چوارەمی ئامادەیی',en:'4th Preparatory'},{k:'g5',ar:'الخامس الإعدادي',ckb:'پێنجەمی ئامادەیی',en:'5th Preparatory'},{k:'g6',ar:'السادس الإعدادي',ckb:'شەشەمی ئامادەیی',en:'6th Preparatory'}];
 var myGrade='';try{myGrade=localStorage.getItem('grade')||''}catch(e){}
 function gname(g){return g[lang]||g.ar}
 function gradeKey(v){v=String(v||'').trim().toLowerCase();if(!v)return '';var k='';GRADES.forEach(function(g){if(g.k===v||[g.ar,g.ckb,g.en].some(function(n){return n.toLowerCase()===v}))k=g.k});return k}
