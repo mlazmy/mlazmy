@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>ملازمي – موقع الملازم الدراسية</title>
+<meta name="description" content="ملازمي: موقع الملازم الدراسية للطلاب بثلاث لغات، اقرأ الملازم أو حمّلها للطباعة.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E📚%3C/text%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Noto+Sans+Arabic:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--text:#1d2433;--muted:#6b7385;--pri:#4f46e5;--pri2:#7c3aed;--line:#e5e8f0;--ok:#16a34a;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10131c;--card:#1a1f2d;--text:#eef0f6;--muted:#9aa3b8;--line:#2a3042;--pri:#818cf8;--pri2:#a78bfa}}
+:root[data-theme="dark"]{--bg:#10131c;--card:#1a1f2d;--text:#eef0f6;--muted:#9aa3b8;--line:#2a3042;--pri:#818cf8;--pri2:#a78bfa}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Tajawal',Tahoma,Arial,sans-serif;line-height:1.7}
+.hero{background:linear-gradient(180deg,rgba(15,23,42,.3),rgba(15,23,42,0));color:#fff;text-align:center;padding:110px 20px 150px}
+.hero h1{margin:0 0 8px;font-size:clamp(28px,6vw,44px);font-weight:800}
+.hero p{margin:0;opacity:.92;font-size:clamp(15px,3.5vw,19px)}
+.wrap{max-width:960px;margin:-36px auto 40px;padding:0 16px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 8px 24px rgba(0,0,0,.06)}
+h2{margin:0 0 4px;font-size:22px}
+.sub{color:var(--muted);margin:0 0 18px;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.subj{border:1px solid var(--line);border-radius:14px;padding:18px;background:var(--bg);cursor:pointer;text-align:right;font:inherit;color:inherit;transition:transform .15s,border-color .15s}
+.subj:hover{transform:translateY(-3px);border-color:var(--pri)}
+.subj .ic{font-size:30px}
+.subj b{display:block;font-size:18px;margin:6px 0 2px}
+.subj small{color:var(--pri);font-weight:500}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.btn{border:0;border-radius:10px;padding:9px 16px;font:inherit;font-weight:700;cursor:pointer;background:var(--pri);color:#fff}
+.btn.ghost{background:transparent;color:var(--pri);border:1px solid var(--pri)}
+.item{display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap;border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:10px;background:var(--bg)}
+.item b{display:block}.item span{color:var(--muted);font-size:14px}
+.acts{display:flex;gap:8px}
+.admin{border:2px dashed var(--pri);border-radius:12px;padding:14px;margin-bottom:16px}
+.admin input{font:inherit;padding:9px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--text);margin:4px 0;width:100%}
+.hide{display:none!important}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:16px;z-index:20}
+.modal>div{background:var(--card);border-radius:16px;max-width:560px;width:100%;padding:22px;max-height:85vh;overflow:auto}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#111827;color:#fff;padding:10px 18px;border-radius:10px;z-index:30}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:0 16px 30px}
+.empty{text-align:center;color:var(--muted);padding:24px}
+.fab{position:fixed;bottom:calc(18px + env(safe-area-inset-bottom,0px));left:18px;z-index:15;border:0;border-radius:999px;padding:12px 18px;font:inherit;font-weight:800;color:#fff;background:linear-gradient(135deg,#0ea5e9,#8b5cf6);box-shadow:0 8px 24px rgba(99,102,241,.45);cursor:pointer}
+.ai{position:fixed;bottom:calc(78px + env(safe-area-inset-bottom,0px));left:18px;width:min(390px,calc(100vw - 36px));max-height:72vh;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 12px 36px rgba(0,0,0,.28);z-index:15;overflow:hidden}
+.aih{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;background:linear-gradient(135deg,#0ea5e9,#8b5cf6);color:#fff}
+.x{background:transparent;border:0;color:#fff;font-size:18px;cursor:pointer}
+.tabs{display:flex;border-bottom:1px solid var(--line)}
+.tab{flex:1;border:0;background:transparent;color:var(--muted);padding:10px;font:inherit;font-weight:700;cursor:pointer}
+.tab.on{color:var(--pri);box-shadow:inset 0 -3px 0 var(--pri)}
+.aib{padding:12px;overflow:auto;display:flex;flex-direction:column;gap:10px}
+.ans{background:var(--bg);border-radius:10px;padding:10px;font-size:15px;white-space:pre-wrap}
+.row{display:flex;gap:8px}
+.row input{flex:1;font:inherit;padding:9px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--text)}
+.qz{border:1px solid var(--line);border-radius:10px;padding:10px}
+.opt{display:block;width:100%;text-align:right;font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:7px 10px;margin-top:6px;cursor:pointer}
+.opt.good{background:rgba(22,163,74,.2);border-color:var(--ok)}
+.opt.bad{background:rgba(220,38,38,.2);border-color:#dc2626}
+.why{font-size:14px;color:var(--muted);margin-top:6px}
+#bg{position:fixed;inset:0;z-index:-2}#bg svg{width:100%;height:100%;display:block}
+#blur{position:fixed;inset:0;z-index:-1;background:rgba(246,247,251,.35);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);opacity:0;transition:opacity .25s;pointer-events:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme='light']) #blur{background:rgba(16,19,28,.5)}}
+:root[data-theme='dark'] #blur{background:rgba(16,19,28,.5)}
+.hero h1,.hero p{text-shadow:0 2px 14px rgba(0,0,0,.55)}
+.fab{width:60px;height:60px;padding:0;display:flex;align-items:center;justify-content:center}
+
+.gear{position:fixed;bottom:calc(18px + env(safe-area-inset-bottom,0px));right:18px;z-index:15;width:50px;height:50px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--text);font-size:24px;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.set{position:fixed;bottom:calc(76px + env(safe-area-inset-bottom,0px));right:18px;width:min(300px,calc(100vw - 36px));background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;z-index:15;box-shadow:0 12px 36px rgba(0,0,0,.28)}
+.set h3{margin:0 0 8px;font-size:17px}
+.seg{display:flex;gap:6px;margin-bottom:14px}
+.seg button{flex:1;font:inherit;padding:8px 4px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--text);cursor:pointer}
+.seg button.on{background:var(--pri);color:#fff;border-color:var(--pri)}
+.subj,.opt{text-align:start}
+.ic svg{display:block}
+body{font-family:'Tajawal','Noto Sans Arabic',Tahoma,Arial,sans-serif}
+html[lang=en] body{font-family:system-ui,'Segoe UI',Roboto,Arial,sans-serif}
+:root{color-scheme:light}:root[data-theme='dark']{color-scheme:dark}
+
+.tip{display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,rgba(14,165,233,.14),rgba(139,92,246,.14));border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:18px}
+.tipic{font-size:28px}.tipbody{flex:1}.tipbody p{margin:2px 0 0;font-size:15px}
+.tipbtn{border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:50%;width:36px;height:36px;font-size:18px;cursor:pointer}
+.modal>div.wide{max-width:780px}
+.pg{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px;direction:rtl;text-align:right}
+.pg h3{margin:0 0 10px;color:var(--pri);border-bottom:3px solid var(--pri);padding-bottom:6px}.pg h4{margin:14px 0 4px}
+.m{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.ex{background:rgba(99,102,241,.12);border-right:4px solid var(--pri);padding:6px 10px;border-radius:6px}
+.sol{background:rgba(22,163,74,.14);border:1px solid var(--ok);padding:8px 12px;border-radius:8px;margin-top:12px}
+.tb{border-collapse:collapse;width:100%}.tb td,.tb th{border:1px solid var(--line);padding:5px 8px;text-align:center}.tb th{background:rgba(99,102,241,.18)}
+.pn{text-align:center;color:var(--muted);font-size:13px;margin-top:10px}
+#matches{display:flex;flex-direction:column;gap:2px}
+#p2,.tabs{display:none!important}
+.bb{padding:8px 10px;border-radius:12px;margin-top:6px;white-space:pre-wrap;font-size:15px}.bb.u{background:rgba(99,102,241,.2)}.bb.a{background:var(--bg);border:1px solid var(--line)}
+
+.hero{position:relative}
+.chip{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));inset-inline-start:14px;border:1px solid rgba(255,255,255,.5);background:rgba(15,23,42,.5);color:#fff;border-radius:999px;padding:7px 14px;font:inherit;font-weight:700;cursor:pointer;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);max-width:70vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mx{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));inset-inline-end:14px;z-index:25;width:44px;height:44px;border-radius:50%;border:0;background:rgba(0,0,0,.65);color:#fff;font-size:20px;cursor:pointer}
+.card2 label{display:block;margin-top:8px;color:var(--muted);font-size:14px}
+.card2 input{width:100%;font:inherit;padding:9px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--text);margin:4px 0}
+.card2 .btn{margin-top:10px;width:100%}
+.kv{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:9px 0}.kv span{color:var(--muted)}.kv b{text-align:end}
+
+.set{max-height:80vh;overflow:auto}
+.gnote{background:rgba(245,158,11,.16);border:1px solid #f59e0b;border-radius:10px;padding:6px 10px;margin:6px 0 10px;font-size:14px;text-align:start}
+.seg.w{flex-wrap:wrap}.seg.w button{flex:1 1 45%}
+.admin select{font:inherit;padding:9px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--text);margin:4px 0;width:100%}
+.modal>div.wide{max-width:920px}
+.rh{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.rh h2{margin:6px 0 0}.rh .sub{margin:2px 0 0}
+.rbadge{display:inline-block;background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;border-radius:999px;padding:2px 14px;font-size:13px;font-weight:700}
+.ra{display:flex;gap:8px;flex-wrap:wrap}.ra .btn{padding:8px 14px;font-size:14px;text-decoration:none;display:inline-block}
+.rbar{position:sticky;top:0;z-index:3;height:5px;background:var(--line);border-radius:5px;margin:6px 0 14px}
+.rbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--pri),var(--pri2));border-radius:5px;transition:width .1s}
+.pg{--pri:#4f46e5;--line:#cbd5e1;--muted:#64748b;--bg:#f8fafc;--ok:#16a34a;background:#fff;color:#1e293b;border:0;border-radius:12px;padding:24px;margin-bottom:18px;box-shadow:0 8px 24px rgba(0,0,0,.18);position:relative}
+.pg .pn{position:absolute;top:10px;inset-inline-start:14px;margin:0;background:var(--bg);color:var(--muted);border-radius:999px;padding:1px 12px;font-size:12px}
+.pdfbox{position:relative;height:68vh;border-radius:14px;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,.22);background:#fff}
+.pdfbox iframe{width:100%;height:100%;border:0;display:block}
+.ld{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:linear-gradient(110deg,var(--bg) 30%,var(--card) 50%,var(--bg) 70%);background-size:200% 100%;animation:sh 1.4s linear infinite;color:var(--muted);text-align:center;padding:16px}
+.spin{width:36px;height:36px;border-radius:50%;border:4px solid var(--line);border-top-color:var(--pri);animation:sp .9s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}@keyframes sh{to{background-position:-200% 0}}
+.by{display:inline-block;margin-top:16px;background:rgba(15,23,42,.4);border:1px solid rgba(255,255,255,.3);border-radius:14px;padding:8px 20px;font-weight:700;line-height:1.9;text-shadow:0 2px 10px rgba(0,0,0,.5)}
+footer #fBy{margin-top:6px;font-weight:700}footer #fSchool{margin-top:2px}
+</style>
+</head>
+<body>
+<div id='bg'><svg viewBox='0 0 1600 900' preserveAspectRatio='xMidYMid slice' xmlns='http://www.w3.org/2000/svg'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#1e1b4b'/><stop offset='.55' stop-color='#4338ca'/><stop offset='1' stop-color='#0e7490'/></linearGradient><radialGradient id='gl'><stop offset='0' stop-color='#fde68a' stop-opacity='.55'/><stop offset='1' stop-color='#fde68a' stop-opacity='0'/></radialGradient></defs><rect width='1600' height='900' fill='url(#g)'/><circle cx='1230' cy='250' r='260' fill='url(#gl)'/><g fill='#fff' opacity='.7'><circle cx='140' cy='120' r='3'/><circle cx='420' cy='70' r='2'/><circle cx='760' cy='140' r='3'/><circle cx='980' cy='60' r='2'/><circle cx='1450' cy='110' r='3'/><circle cx='300' cy='260' r='2'/></g><g direction='ltr' fill='#fff' opacity='.2' font-family='Georgia,serif' font-size='54'><text x='120' y='330'>∑</text><text x='560' y='200'>π</text><text x='1380' y='450'>√x</text><text x='900' y='330'>E=mc²</text><text x='160' y='560'>∫dx</text><text x='1000' y='170'>A+B</text></g><g transform='translate(1230 250)'><circle r='46' fill='#fde68a'/><rect x='-18' y='44' width='36' height='28' rx='6' fill='#cbd5e1'/><path d='M0-80V-60M-70-40L-55-30M70-40L55-30' stroke='#fde68a' stroke-width='6' stroke-linecap='round'/></g><g transform='translate(330 380)'><polygon points='0,-50 130,0 0,50 -130,0' fill='#0f172a'/><path d='M-70 28V80Q0 115 70 80V28L0 55Z' fill='#1e293b'/><path d='M130 0V70' stroke='#fbbf24' stroke-width='6'/><circle cx='130' cy='76' r='9' fill='#fbbf24'/></g><rect y='720' width='1600' height='180' fill='#0f172a'/><rect y='720' width='1600' height='10' fill='#fbbf24' opacity='.5'/><g transform='translate(800 700)'><path d='M0 0Q-170 -40 -330 0V-30Q-170 -80 0 -40Z' fill='#f8fafc'/><path d='M0 0Q170 -40 330 0V-30Q170 -80 0 -40Z' fill='#e2e8f0'/><path d='M-330 0Q-170 -40 0 0Q170 -40 330 0V18Q170 -22 0 18Q-170 -22 -330 18Z' fill='#6366f1'/></g><g transform='translate(1250 720)'><rect x='-140' y='-44' width='280' height='44' rx='6' fill='#ef4444'/><rect x='-120' y='-90' width='250' height='46' rx='6' fill='#10b981'/><rect x='-130' y='-134' width='260' height='44' rx='6' fill='#f59e0b'/><rect x='-110' y='-176' width='230' height='42' rx='6' fill='#3b82f6'/></g><g transform='translate(330 720)'><rect x='-120' y='-48' width='240' height='48' rx='6' fill='#8b5cf6'/><rect x='-100' y='-94' width='210' height='46' rx='6' fill='#06b6d4'/></g><g transform='translate(560 660) rotate(-20)'><rect width='200' height='18' rx='3' fill='#fbbf24'/><polygon points='200,0 235,9 200,18' fill='#fde68a'/><rect width='24' height='18' rx='3' fill='#f472b6'/></g></svg></div><div id='blur'></div>
+<header class="hero"><h1 data-i="welcome"></h1><p data-i="welcomeSub"></p><div class="by"><div id="byName"></div><div id="byGrade"></div></div></header>
+<main class="wrap">
+  <section class="panel" id="home">
+    <div class="tip"><span class="tipic">💡</span><div class="tipbody"><b data-i="tipTitle"></b><p id="tipText"></p></div><button class="tipbtn" id="tipNext">↻</button></div>
+    <h2 data-i="subjects"></h2>
+    <p class="sub" data-i="pick"></p>
+    <div class="grid" id="subjects"></div>
+  </section>
+  <section class="panel hide" id="subject">
+    <div class="top">
+      <button class="btn ghost" id="back"></button>
+      <button class="btn ghost hide" id="adminBtn"></button>
+    </div>
+    <h2 id="sTitle"></h2>
+    <p class="sub" data-i="readLead"></p>
+    <div class="admin hide" id="adminBox">
+      <b data-i="addHandout"></b>
+      <input id="nTitle" data-p="hTitle">
+      <input id="nPages" type="number" min="1" data-p="hPages">
+      <input id="nTitleK" placeholder="ناونیشان بە کوردی (ئارەزوومەندانە)">
+      <input id="nTitleE" placeholder="English title (optional)">
+      <select id="nGrade"></select>
+      <input id="nFile" type="file" accept=".pdf">
+      <button class="btn" id="addBtn" data-i="add" style="margin-top:8px"></button>
+    </div>
+    <div id="list"></div>
+  </section>
+</main>
+<footer><div data-i="footer"></div><div id="fBy"></div><div id="fSchool"></div></footer>
+
+<div class="modal hide" id="modal"><button class="mx" id="mX">✕</button><div class="wide">
+  <div class="rh"><div><span class="rbadge" id="mSub"></span><h2 id="mTitle"></h2><p class="sub" id="mMeta"></p></div><div class="ra" id="mActs"></div></div>
+  <div class="rbar" id="rbar"><i id="rprog"></i></div>
+  <div id="mBody"></div>
+  <button class="btn" id="mClose" data-i="close"></button>
+</div></div>
+
+<div class="modal hide" id="gradeModal"><div style="text-align:center"><h2 data-i="gradeQ"></h2><p class="sub" data-i="gradeHint"></p><p class="gnote" data-i="gradeNote"></p><div id="gradeBtns"></div></div></div>
+<button class="fab" id="fab"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
+<div class="ai hide" id="ai">
+  <div class="aih"><b>💬 <span data-i="assistant"></span></b><button class="x" id="aiX">✕</button></div>
+  <div class="tabs"><button class="tab on" id="t1" data-i="tabAsk"></button><button class="tab" id="t2" data-i="tabQuiz"></button></div>
+  <div class="aib" id="p1">
+    <div class="ans" id="ans"></div><div id="matches"></div><div id="log"></div>
+    <div class="row"><input id="q" data-p="askPh"><button class="btn" id="ask" data-i="send"></button></div>
+  </div>
+  <div class="aib hide" id="p2">
+    <div class="ans" id="readInfo"></div>
+    <button class="btn" id="gen" data-i="genBtn"></button>
+    <div id="quiz"></div>
+  </div>
+</div>
+
+<button class="gear" id="gear">⚙️</button>
+<div class="set hide" id="set">
+  <h3 data-i="settings"></h3>
+  <h3 data-i="language" style="font-size:14px;color:var(--muted)"></h3>
+  <div class="seg"><button data-l="ar">العربية</button><button data-l="ckb">کوردی</button><button data-l="en">English</button></div>
+  <h3 data-i="theme" style="font-size:14px;color:var(--muted)"></h3>
+  <div class="seg"><button data-t="light" id="bL"></button><button data-t="dark" id="bD"></button></div>
+  <div id="gradeSec" class="hide"><h3 data-i="stuGrade" style="font-size:14px;color:var(--muted)"></h3><p class="gnote" data-i="gradeNote"></p><div class="seg w" id="gradeSeg"></div></div>
+  <div id="admSec" class="hide"><button class="btn ghost" id="admOpen" style="width:100%"></button><div id="admBox" class="hide" style="margin-top:8px"><input id="admCode" type="password" autocomplete="off" data-p="codePh" style="width:100%;font:inherit;padding:9px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--text)"><button class="btn" id="admGo" data-i="enter" style="margin-top:6px;width:100%"></button></div></div>
+</div>
+
+<script src="handouts.js"></script>
+<script>
+var T={
+ar:{title:'ملازمي – موقع الملازم الدراسية',welcome:'مرحبًا بك في ملازمي 👋',welcomeSub:'كل ملازمك الدراسية في مكان واحد، اقرأها أونلاين أو حمّلها للطباعة',subjects:'المواد الدراسية',pick:'اختر المادة لتشوف ملازمها',clickView:'انقر لرؤية الملازم ({n})',back:'→ رجوع للمواد',adminIn:'🔑 لوحة المشرف',adminOut:'🚪 إغلاق لوحة المشرف',readLead:'اقرأ الملزمة أو حمّلها للطباعة',addHandout:'إضافة ملزمة جديدة (للمشرف فقط)',hTitle:'عنوان الملزمة',hPages:'عدد الصفحات',add:'إضافة',read:'قراءة',download:'⬇ تحميل للطباعة',pages:'{n} صفحة',empty:'ما كو ملازم لهذه المادة حاليًا',footer:'ملازمي · منصة الملازم الدراسية',demoDl:'التحميل يشتغل بعد ربط الملفات الحقيقية',needTitle:'اكتب عنوان الملزمة',added:'تمت الإضافة',modalBody:'هنا يظهر محتوى الملزمة (ملف PDF) ليقرأه الطالب مباشرة داخل الموقع.',close:'إغلاق',assistant:'مساعد الدراسة',tabAsk:'اسأل',tabQuiz:'أسئلة من ملازمي',askHint:'اكتب سؤالك وأدلّك على الملزمة المناسبة وأجاوبك.',askPh:'اكتب سؤالك هنا',send:'إرسال',thinking:'جاري التفكير...',noAssist:'المساعد الذكي غير متاح هسه (يحتاج الدخول بحساب Claude)، بس البحث بالملازم يشتغل.',needPerm:'لازم توافق على الإذن حتى يشتغل المساعد.',errG:'صار خطأ، جرّب مرة ثانية.',readNone:'ما قريت أي ملزمة بعد. افتح ملزمة بزر قراءة، وبعدين ارجع هنا.',readList:'الملازم اللي قريتها: ',genBtn:'ولّد أسئلة من اللي قريته',readFirst:'اقرأ ملزمة وحدة على الأقل أول',quizPrep:'جاري تحضير الأسئلة...',openPdf:'📄 فتح ملف PDF',noFile:'هذه الملزمة ما إلها ملف بعد.',dlHint2:'تم حفظ الملف.',sure:'تأكيد الحذف؟',dbNA:'الحفظ غير متاح هسه.',tipTitle:'نصيحة للدراسة',arOnly:'ملاحظة: محتوى هذه الملزمة مكتوب بالعربية.',dlNA:'تعذر الحفظ على هذا الجهاز.',dlHint:'افتح الملف واضغط زر الطباعة، أو احفظه PDF.',found:'وجدت بالملازم:',noMatch:'ما لقيت ملزمة تطابق سؤالك.',settings:'الإعدادات',language:'اللغة',theme:'واجهة الموقع',light:'فاتحة',dark:'داكنة',
+s:{math:'الرياضيات',phys:'الفيزياء',chem:'الكيمياء',eng:'اللغة الإنكليزية',arab:'اللغة العربية',kurd:'اللغة الكوردية',bio:'الأحياء'},
+h:{basics:'ملزمة الرياضيات الأساسية (3 صفحات)',diff:'ملزمة التفاضل – الفصل الأول',integ:'ملزمة التكامل',exams:'أسئلة وزارية محلولة',mech:'ملزمة الميكانيك',elec:'ملزمة الكهرباء',org:'ملزمة الكيمياء العضوية',gram:'ملزمة القواعد',vocab:'مفردات مهمة',nahw:'ملزمة النحو',adab:'ملزمة الأدب'}},
+ckb:{title:'مەلزەمەکەم – ماڵپەڕی مەلزەمەی خوێندن',welcome:'بەخێربێیت بۆ مەلزەمەکەم 👋',welcomeSub:'هەموو مەلزەمە خوێندنییەکانت لە یەک شوێن، لەسەر ماڵپەڕ بیانخوێنەرەوە یان بۆ چاپکردن دایانبەزێنە',subjects:'وانە خوێندنییەکان',pick:'وانەکە هەڵبژێرە بۆ بینینی مەلزەمەکانی',clickView:'کلیک بکە بۆ بینینی مەلزەمەکان ({n})',back:'→ گەڕانەوە بۆ وانەکان',adminIn:'🔑 پانێلی بەڕێوەبەر',adminOut:'🚪 داخستنی پانێل',readLead:'مەلزەمەکە بخوێنەرەوە یان بۆ چاپکردن دایبەزێنە',addHandout:'زیادکردنی مەلزەمەی نوێ (تەنها بۆ بەڕێوەبەر)',hTitle:'ناونیشانی مەلزەمە',hPages:'ژمارەی لاپەڕەکان',add:'زیادکردن',read:'خوێندنەوە',download:'⬇ دابەزاندن بۆ چاپ',pages:'{n} لاپەڕە',empty:'ئێستا هیچ مەلزەمەیەک بۆ ئەم وانەیە نییە',footer:'مەلزەمەکەم · پلاتفۆڕمی مەلزەمەی خوێندن',demoDl:'دابەزاندن دوای بەستنەوەی فایلە ڕاستەقینەکان کار دەکات',needTitle:'ناونیشانی مەلزەمەکە بنووسە',added:'زیادکرا',modalBody:'لێرەدا ناوەڕۆکی مەلزەمە (فایلی PDF) پیشان دەدرێت تا خوێندکار ڕاستەوخۆ لەناو ماڵپەڕەکەدا بیخوێنێتەوە.',close:'داخستن',assistant:'یاریدەدەری خوێندن',tabAsk:'بپرسە',tabQuiz:'پرسیار لە مەلزەمەکانم',askHint:'پرسیارەکەت بنووسە و ڕێنماییت دەکەم بۆ مەلزەمەی گونجاو و وەڵامت دەدەمەوە.',askPh:'پرسیارەکەت لێرە بنووسە',send:'ناردن',thinking:'خەریکی بیرکردنەوەم...',noAssist:'یاریدەدەری زیرەک ئێستا بەردەست نییە (پێویستی بە چوونەژوورەوە بە هەژماری Claude هەیە)، بەڵام گەڕان لە مەلزەمەکاندا کار دەکات.',needPerm:'پێویستە ڕەزامەندی بدەیت بۆ ئەوەی یاریدەدەر کار بکات.',errG:'هەڵەیەک ڕوویدا، دووبارە هەوڵبدەرەوە.',readNone:'هێشتا هیچ مەلزەمەیەکت نەخوێندووەتەوە. مەلزەمەیەک بکەرەوە بە دوگمەی خوێندنەوە، پاشان بگەڕێوە ئێرە.',readList:'ئەو مەلزەمانەی خوێندووتنەتەوە: ',genBtn:'لەوەی خوێندوومەتەوە پرسیار دروست بکە',readFirst:'سەرەتا لانی کەم یەک مەلزەمە بخوێنەرەوە',quizPrep:'پرسیارەکان ئامادە دەکرێن...',openPdf:'📄 کردنەوەی فایلی PDF',noFile:'ئەم مەلزەمەیە هێشتا فایلی نییە.',dlHint2:'فایلەکە پاشەکەوت کرا.',sure:'دڵنیایت لە سڕینەوە؟',dbNA:'پاشەکەوتکردن ئێستا بەردەست نییە.',tipTitle:'ئامۆژگاری خوێندن',arOnly:'تێبینی: ناوەڕۆکی ئەم مەلزەمەیە بە عەرەبییە.',dlNA:'ناتوانرێت لەسەر ئەم ئامێرە پاشەکەوت بکرێت.',dlHint:'فایلەکە بکەرەوە و دوگمەی چاپکردن دابگرە، یان وەک PDF پاشەکەوتی بکە.',found:'لە مەلزەمەکاندا دۆزرایەوە:',noMatch:'هیچ مەلزەمەیەک نەدۆزرایەوە کە لەگەڵ پرسیارەکەت بگونجێت.',settings:'ڕێکخستنەکان',language:'زمان',theme:'ڕووکاری ماڵپەڕ',light:'ڕووناک',dark:'تاریک',
+s:{math:'بیرکاری',phys:'فیزیا',chem:'کیمیا',eng:'زمانی ئینگلیزی',arab:'زمانی عەرەبی',kurd:'زمانی کوردی',bio:'زیندەزانی'},
+h:{basics:'مەلزەمەی بیرکاری بنەڕەتی (٣ لاپەڕە)',diff:'مەلزەمەی دیفرانسیال – وەرزی یەکەم',integ:'مەلزەمەی ئینتێگراڵ',exams:'پرسیارە وەزارییە چارەسەرکراوەکان',mech:'مەلزەمەی میکانیک',elec:'مەلزەمەی کارەبا',org:'مەلزەمەی کیمیای ئۆرگانیک',gram:'مەلزەمەی ڕێزمان',vocab:'وشە گرنگەکان',nahw:'مەلزەمەی نەحو',adab:'مەلزەمەی ئەدەب'}},
+en:{title:'My Handouts – Study Handouts Website',welcome:'Welcome to My Handouts 👋',welcomeSub:'All your study handouts in one place. Read them online or download them to print',subjects:'Subjects',pick:'Choose a subject to see its handouts',clickView:'Click to view handouts ({n})',back:'← Back to subjects',adminIn:'🔑 Admin panel',adminOut:'🚪 Close admin panel',readLead:'Read the handout or download it to print',addHandout:'Add a new handout (admin only)',hTitle:'Handout title',hPages:'Number of pages',add:'Add',read:'Read',download:'⬇ Download to print',pages:'{n} pages',empty:'There are no handouts for this subject yet',footer:'My Handouts · Study handouts platform',demoDl:'Downloading will work once real files are connected',needTitle:'Enter the handout title',added:'Added',modalBody:'The handout content (a PDF file) will appear here so students can read it directly on the site.',close:'Close',assistant:'Study Assistant',tabAsk:'Ask',tabQuiz:'Questions from my handouts',askHint:'Type your question and I will point you to the right handout and answer it.',askPh:'Type your question here',send:'Send',thinking:'Thinking...',noAssist:'The AI assistant is not available right now (it needs a Claude sign-in), but searching the handouts still works.',needPerm:'You need to allow the permission for the assistant to work.',errG:'Something went wrong, please try again.',readNone:'You have not read any handout yet. Open one with the Read button, then come back here.',readList:'Handouts you read: ',genBtn:'Generate questions from what I read',readFirst:'Read at least one handout first',quizPrep:'Preparing the questions...',openPdf:'📄 Open PDF file',noFile:'This handout has no file yet.',dlHint2:'File saved.',sure:'Confirm delete?',dbNA:'Saving is not available right now.',tipTitle:'Study tip',arOnly:'Note: this handout is written in Arabic.',dlNA:'Could not save on this device.',dlHint:'Open the file and press Print, or save it as PDF.',found:'Found in the handouts:',noMatch:'No handout matches your question.',settings:'Settings',language:'Language',theme:'Site theme',light:'Light',dark:'Dark',
+s:{math:'Mathematics',phys:'Physics',chem:'Chemistry',eng:'English Language',arab:'Arabic Language',kurd:'Kurdish Language',bio:'Biology'},
+h:{basics:'Basic Math Handout (3 pages)',diff:'Differentiation Handout – Semester 1',integ:'Integration Handout',exams:'Solved Ministerial Exam Questions',mech:'Mechanics Handout',elec:'Electricity Handout',org:'Organic Chemistry Handout',gram:'Grammar Handout',vocab:'Important Vocabulary',nahw:'Arabic Grammar Handout',adab:'Literature Handout'}}
+};
+var LN={ar:'simple Arabic (Iraqi-friendly)',ckb:'Kurdish Sorani written in Arabic script',en:'English'};
+function $(i){return document.getElementById(i)}
+function qa(s){return Array.prototype.slice.call(document.querySelectorAll(s))}
+function kflag(){var r='';for(var i=0;i<21;i++)r+='<polygon points="0,-5 1.1,-8.6 -1.1,-8.6" transform="rotate('+(i*360/21)+')"/>';return '<svg viewBox="0 0 36 26" width="40" height="29" style="border-radius:4px;vertical-align:middle;box-shadow:0 1px 4px rgba(0,0,0,.3)"><rect width="36" height="9" fill="#ed2024"/><rect y="9" width="36" height="8" fill="#fff"/><rect y="17" width="36" height="9" fill="#278e43"/><g transform="translate(18 13)" fill="#fbd116"><circle r="4.4"/>'+r+'</g></svg>'}
+var BASICS=[
+`<h3>الصفحة 1: العمليات الحسابية والكسور</h3>
+<h4>1) ترتيب العمليات</h4>
+<p>نحل بهذا الترتيب: <b>الأقواس ← القوى ← الضرب والقسمة ← الجمع والطرح</b>.</p>
+<p class="ex">مثال: <span class="m">2 + 3 × 4 = 2 + 12 = 14</span> (الضرب أولًا).</p>
+<h4>2) الأعداد الموجبة والسالبة</h4>
+<ul><li>موجب × موجب = موجب، وسالب × سالب = موجب.</li><li>موجب × سالب = سالب.</li></ul>
+<p class="ex">مثال: <span class="m">(−3) × (−4) = 12</span> ، و <span class="m">5 + (−2) = 3</span></p>
+<h4>3) الكسور</h4>
+<ul><li><b>الجمع:</b> نوحّد المقامات. <span class="m">1/2 + 1/3 = 3/6 + 2/6 = 5/6</span></li>
+<li><b>الضرب:</b> بسط × بسط، ومقام × مقام. <span class="m">2/3 × 3/5 = 6/15 = 2/5</span></li>
+<li><b>القسمة:</b> نقلب الكسر الثاني ونضرب. <span class="m">1/2 ÷ 1/4 = 1/2 × 4/1 = 2</span></li></ul>
+<h4>✏️ تمارين</h4>
+<ol><li><span class="m">6 + 4 × 2</span> = ؟</li><li><span class="m">(−5) × 3</span> = ؟</li><li><span class="m">1/3 + 1/6</span> = ؟</li></ol>`,
+`<h3>الصفحة 2: النسبة المئوية والمعادلات البسيطة</h3>
+<h4>1) النسبة المئوية</h4>
+<p><b>الجزء = (النسبة ÷ 100) × الكل</b></p>
+<p class="ex">مثال: 20% من 150 = <span class="m">0.2 × 150 = 30</span></p>
+<p class="ex">خصم: سعر السلعة 40000 دينار وعليها خصم 25%. الخصم = <span class="m">0.25 × 40000 = 10000</span> ، فالسعر الجديد = <span class="m">40000 − 10000 = 30000</span> دينار.</p>
+<p>تحويل الكسر إلى نسبة: <span class="m">3/4 = 0.75 = 75%</span></p>
+<h4>2) المعادلة من الدرجة الأولى</h4>
+<p>القاعدة الذهبية: <b>أي شيء تفعله في طرف افعله في الطرف الثاني</b>.</p>
+<ul><li><span class="m">x + 5 = 12</span> ← نطرح 5 من الطرفين ← <b><span class="m">x = 7</span></b></li>
+<li><span class="m">3x − 4 = 11</span> ← نجمع 4 ← <span class="m">3x = 15</span> ← نقسم على 3 ← <b><span class="m">x = 5</span></b></li>
+<li><span class="m">2(x + 1) = 10</span> ← نقسم على 2 ← <span class="m">x + 1 = 5</span> ← <b><span class="m">x = 4</span></b></li></ul>
+<h4>✏️ تمارين</h4>
+<ol><li>15% من 200 = ؟</li><li><span class="m">x − 7 = 10</span></li><li><span class="m">4x + 2 = 18</span></li></ol>`,
+`<h3>الصفحة 3: الهندسة الأساسية وتمارين شاملة</h3>
+<table class="tb"><tr><th>الشكل</th><th>المساحة</th><th>المحيط</th></tr>
+<tr><td>المستطيل</td><td>الطول × العرض</td><td>2 × (الطول + العرض)</td></tr>
+<tr><td>المربع</td><td>الضلع × الضلع</td><td>4 × الضلع</td></tr>
+<tr><td>المثلث</td><td>½ × القاعدة × الارتفاع</td><td>مجموع الأضلاع</td></tr>
+<tr><td>الدائرة (نق = نصف القطر)</td><td>3.14 × نق × نق</td><td>2 × 3.14 × نق</td></tr></table>
+<p><b>نظرية فيثاغورس</b> في المثلث القائم: <span class="m">a² + b² = c²</span></p>
+<p class="ex">مثال: ضلعان 3 و 4 ← <span class="m">9 + 16 = 25</span> ← الوتر = 5</p>
+<h4>✏️ تمارين شاملة</h4>
+<ol><li>مستطيل أبعاده 8 و 5: أوجد المساحة والمحيط.</li><li>مثلث قاعدته 10 وارتفاعه 6: أوجد مساحته.</li><li>دائرة نق = 7: أوجد محيطها ومساحتها.</li><li>مثلث قائم ضلعاه 6 و 8: أوجد الوتر.</li></ol>
+<div class="sol"><b>✅ الإجابات:</b><br>صفحة 1: <span class="m">14</span> ، <span class="m">−15</span> ، <span class="m">1/2</span><br>صفحة 2: <span class="m">30</span> ، <span class="m">17</span> ، <span class="m">4</span><br>صفحة 3: المساحة <span class="m">40</span> والمحيط <span class="m">26</span> ، <span class="m">30</span> ، المحيط <span class="m">43.96</span> والمساحة <span class="m">153.86</span> ، <span class="m">10</span></div>`
+];
+var TIPS={
+ar:['ذاكر 25 دقيقة وارتاح 5 دقائق، وكرر الدورة. التركيز القصير أفضل من ساعات طويلة مشتتة.','اكتب ملخص الدرس بأسلوبك بعد ما تخلصه. اللي تكتبه بكلماتك يثبت أكثر.','حلّ أسئلة السنوات السابقة، فهي أسرع طريقة تعرف بيها شكل الامتحان.','نام كفاية قبل الامتحان. الدماغ يرتّب المعلومات أثناء النوم.','ابدأ بالمادة الصعبة لما تكون نشيط، واترك السهلة للآخر.','راجع الدرس بعد يوم وبعد أسبوع. التكرار على فترات يمنع النسيان.','اشرح الدرس لصديق أو لنفسك بصوت عالي، وإذا ما قدرت تشرحه فراجعه.','ابعد الجوال وقت المذاكرة، أو خليه بغرفة ثانية.'],
+ckb:['بۆ ٢٥ خولەک بخوێنە و ٥ خولەک پشوو بدە، پاشان دووبارەی بکەرەوە. چڕبوونەوەی کورت باشترە لە چەند کاتژمێرێکی دوور و پەرتەوازە.','دوای تەواوکردنی وانەکە پوختەکەی بە شێوازی خۆت بنووسە. ئەوەی بە وشەی خۆت دەینووسیت باشتر لە بیرت دەمێنێتەوە.','پرسیارەکانی ساڵانی پێشوو چارەسەر بکە، چونکە خێراترین ڕێگایە بۆ ناسینی شێوازی تاقیکردنەوە.','پێش تاقیکردنەوە بەقەد پێویست بنوو. مێشک لە کاتی خەودا زانیارییەکان ڕێکدەخات.','کاتێک چالاکیت، لە وانە سەختەکە دەست پێ بکە و ئاسانەکە بۆ کۆتایی بهێڵەرەوە.','وانەکە دوای ڕۆژێک و دوای هەفتەیەک پێداچوونەوەی بۆ بکە. دووبارەکردنەوەی دابەشکراو ڕێگر دەبێت لە لەبیرچوونەوە.','وانەکە بۆ هاوڕێیەک یان بە دەنگی بەرز بۆ خۆت ڕوون بکەرەوە؛ ئەگەر نەتتوانی ڕوونی بکەیتەوە، پێداچوونەوەی بۆ بکە.','لە کاتی خوێندندا مۆبایل دوور بخەرەوە، یان لە ژوورێکی تر دایبنێ.'],
+en:['Study for 25 minutes, rest for 5, and repeat. Short focused sessions beat long distracted hours.','Write a summary of the lesson in your own words once you finish it. What you put in your own words sticks better.','Solve past exam questions. It is the fastest way to learn what the exam looks like.','Sleep enough before the exam. Your brain organizes what you learned while you sleep.','Start with the hardest subject while you are fresh, and leave the easy one for last.','Review a lesson after one day and again after a week. Spaced repetition prevents forgetting.','Explain the lesson to a friend or out loud to yourself. If you cannot explain it, review it.','Keep your phone away while you study, or leave it in another room.']
+};
+var tipIdx=Math.floor(Math.random()*8);
+function showTip(){var a=TIPS[lang];$('tipText').textContent=a[tipIdx%a.length]}
+var data=[
+ {k:'math',i:'📐',h:[{k:'basics',p:3,c:BASICS}]},
+ {k:'phys',i:'⚛️',h:[]},
+ {k:'chem',i:'🧪',h:[]},
+ {k:'eng',i:'🔤',h:[]},
+ {k:'arab',i:'📖',h:[]},
+ {k:'kurd',i:kflag(),h:[]},
+ {k:'bio',i:'🧬',h:[]}
+];
+var lang='ckb',theme='',cur=null,admin=false,read=[],smp=null;
+try{lang=localStorage.getItem('lg')||'ckb';theme=localStorage.getItem('th')||''}catch(e){}
+if(!T[lang])lang='ckb';
+if(!theme)theme=(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';
+function save(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function tx(k){return T[lang][k]}
+function sn(s){return T[lang].s[s.k]}
+function ht(x){var t=x.t;if(t&&typeof t==='object')return t[lang]||t.ar||t.en||'';return t||T[lang].h[x.k]}
+function toast(m){var d=document.createElement('div');d.className='toast';d.textContent=m;document.body.appendChild(d);setTimeout(function(){d.remove()},2200)}
+function setTheme(x){theme=x;document.documentElement.setAttribute('data-theme',x);save('th',x);qa('[data-t]').forEach(function(b){b.classList.toggle('on',b.dataset.t===x)})}
+function setSTitle(){var h=$('sTitle');h.innerHTML=data[cur].i+' ';h.appendChild(document.createTextNode(sn(data[cur])))}
+function home(){var g=$('subjects');g.innerHTML='';data.forEach(function(s,k){var b=document.createElement('button');b.className='subj';b.innerHTML='<div class="ic">'+s.i+'</div><b></b><small></small>';b.querySelector('b').textContent=sn(s);b.querySelector('small').textContent=tx('clickView').replace('{n}',hv(s).length);b.onclick=function(){open_(k)};g.appendChild(b)})}
+function open_(k){cur=k;$('home').classList.add('hide');$('subject').classList.remove('hide');setSTitle();render();window.scrollTo(0,0)}
+function render(){
+ var l=$('list');l.innerHTML='';var hs=hv(data[cur]);
+ if(!hs.length){l.innerHTML='<div class="empty"></div>';l.firstChild.textContent=tx('empty');return}
+ hs.forEach(function(x){
+  var d=document.createElement('div');d.className='item';
+  d.innerHTML='<div><b></b><span></span></div><div class="acts"><button class="btn ghost r"></button><button class="btn dl"></button></div>';
+  d.querySelector('b').textContent=ht(x);d.querySelector('span').textContent=tx('pages').replace('{n}',x.p);
+  d.querySelector('.r').textContent=tx('read');d.querySelector('.dl').textContent=tx('download');
+  d.querySelector('.r').onclick=function(){openH(cur,x)};
+  d.querySelector('.dl').onclick=function(){dl(x)};
+  if(admin2&&x.id){var rb=document.createElement('button');rb.className='btn ghost';rb.textContent='🗑';rb.onclick=function(){if(rb.dataset.c){delH(x)}else{rb.dataset.c='1';rb.textContent=tx('sure');setTimeout(function(){rb.dataset.c='';rb.textContent='🗑'},3000)}};d.querySelector('.acts').appendChild(rb)}
+  l.appendChild(d);
+ });
+}
+function updRead(){$('readInfo').textContent=read.length?tx('readList')+read.map(function(r){return ht(r.x)}).join(' ، '):tx('readNone')}
+function markRead(s,x){if(!read.some(function(r){return r.x===x}))read.push({s:s,x:x});updRead()}
+function applyLang(){
+ var d=document.documentElement;d.lang=lang;d.dir=lang==='en'?'ltr':'rtl';document.title=tx('title');
+ qa('[data-i]').forEach(function(e){e.textContent=tx(e.dataset.i)});
+ qa('[data-p]').forEach(function(e){e.placeholder=tx(e.dataset.p)});
+ qa('[data-l]').forEach(function(b){b.classList.toggle('on',b.dataset.l===lang)});
+ $('back').textContent=tx('back');$('adminBtn').textContent=admin?tx('adminOut'):tx('adminIn');
+ $('bL').textContent='☀️ '+tx('light');$('bD').textContent='🌙 '+tx('dark');
+ $('fab').setAttribute('aria-label',tx('assistant'));$('gear').setAttribute('aria-label',tx('settings'));
+ $('ans').textContent=tx('askHint');$('quiz').textContent='';$('matches').innerHTML='';showTip();updRead();home();
+ if(cur!==null){setSTitle();render()}
+}
+function catalog(){return data.map(function(s){return sn(s)+': '+(s.h.length?s.h.map(function(h){return ht(h)+' ('+h.p+' p)'}).join(', '):'none')}).join('\n')}
+async function getS(){return null}
+function err(e){return e&&e.code==='not_granted'?tx('needPerm'):tx('errG')}
+function tab(n){$('p1').classList.toggle('hide',n!==1);$('p2').classList.toggle('hide',n!==2);$('t1').classList.toggle('on',n===1);$('t2').classList.toggle('on',n===2);if(n===2)updRead()}
+$('back').onclick=function(){$('subject').classList.add('hide');$('home').classList.remove('hide');home()};
+$('mClose').onclick=function(){$('modal').classList.add('hide')};
+$('adminBtn').onclick=function(){admin=!admin;$('adminBox').classList.toggle('hide',!admin);$('adminBtn').textContent=admin?tx('adminOut'):tx('adminIn')};
+$('addBtn').onclick=function(){var ti=$('nTitle').value.trim(),p=parseInt($('nPages').value)||0;if(!ti){toast(tx('needTitle'));return}data[cur].h.push({t:ti,p:p});$('nTitle').value='';$('nPages').value='';$('nFile').value='';render();home();toast(tx('added'))};
+$('fab').onclick=function(){$('ai').classList.toggle('hide');$('set').classList.add('hide')};
+$('aiX').onclick=function(){$('ai').classList.add('hide')};
+$('t1').onclick=function(){tab(1)};$('t2').onclick=function(){tab(2)};
+$('gear').onclick=function(){$('set').classList.toggle('hide');$('ai').classList.add('hide')};
+qa('[data-l]').forEach(function(b){b.onclick=function(){lang=b.dataset.l;save('lg',lang);applyLang()}});
+qa('[data-t]').forEach(function(b){b.onclick=function(){setTheme(b.dataset.t)}});
+$('ask').onclick=async function(){
+ var q=$('q').value.trim();if(!q)return;
+ var s=await getS();if(!s){$('ans').textContent='';return}
+ $('ans').textContent=tx('thinking');
+ try{
+  var r=await s('You are a study assistant inside a handouts website for students. Reply in '+LN[lang]+', simply and briefly. Handouts on the site:\n'+catalog()+'\nIf the question relates to a listed handout, name it and its subject. The handout contents are not loaded, so rely on titles and general knowledge, and never invent page numbers.\nStudent question: '+q,{cache:false,onText:function(o){$('ans').textContent=o.text}});
+  $('ans').textContent=r.text;
+ }catch(e){$('ans').textContent=err(e)}
+};
+function showQuiz(arr){var box=$('quiz');box.innerHTML='';arr.forEach(function(it,i){var c=document.createElement('div');c.className='qz';var h=document.createElement('b');h.textContent=(i+1)+'. '+it.q;c.appendChild(h);var w=document.createElement('div');w.className='why hide';w.textContent=it.why||'';(it.options||[]).forEach(function(o,j){var b=document.createElement('button');b.className='opt';b.textContent=o;b.onclick=function(){c.querySelectorAll('.opt').forEach(function(x,k){x.disabled=true;if(k===it.answer)x.classList.add('good')});if(j!==it.answer)b.classList.add('bad');w.classList.remove('hide')};c.appendChild(b)});c.appendChild(w);box.appendChild(c)})}
+$('gen').onclick=async function(){
+ if(!read.length){toast(tx('readFirst'));return}
+ var s=await getS();if(!s){toast(tx('noAssist'));return}
+ $('quiz').textContent=tx('quizPrep');
+ try{
+  var arr=await s.json('Create 5 multiple-choice questions in '+LN[lang]+' for a student who read only these handouts: '+read.map(function(r){return sn(data[r.s])+' - '+ht(r.x)}).join(', ')+'. The handout contents are not loaded, so rely on their titles and your general knowledge of the curriculum. Return JSON only: an array of objects {q, options:[4 strings], answer: index 0-3 of the correct option, why: a short explanation}.',{cache:false});
+  showQuiz(Array.isArray(arr)?arr:[]);
+ }catch(e){$('quiz').textContent=err(e)}
+};
+
+var STOP=['كيف','شنو','شلون','اريد','ممكن','عن','على','الى','the','how','what','and','for','with'];
+function esc(t){return String(t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function plain(h){return h.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ')}
+function norm(t){return t.toLowerCase().replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي')}
+function stem(w){return w.replace(/^(وال|بال|كال|فال|لل|ال)/,'')}
+function bgm(t){var a=[];for(var i=0;i<t.length-1;i++)a.push(t.substr(i,2));return a}
+function dice(a,b){var x=bgm(a),y=bgm(b);if(!x.length||!y.length)return 0;var c=0,u=y.slice();x.forEach(function(g){var i=u.indexOf(g);if(i>=0){c++;u.splice(i,1)}});return 2*c/(x.length+y.length)}
+function near(w,t){if(t.indexOf(w)>=0||(t.length>=3&&w.indexOf(t)>=0))return true;if(w.length<3||t.length<3)return false;var d=dice(w,t);return d>=.6||(d>=.4&&w[0]===t[0])}
+function toks(t){return norm(t).split(/[^\u0600-\u06FFa-z0-9]+/).map(stem).filter(function(x){return (x.length>=3||/\d/.test(x))&&STOP.indexOf(x)<0})}
+function uniq(a){return a.filter(function(x,i){return a.indexOf(x)===i})}
+function search(q){
+ var ws=uniq(toks(q)),res=[];if(!ws.length)return res;
+ data.forEach(function(sj,si){hv(sj).forEach(function(x){
+  var tt=uniq(toks(Object.keys(T).map(function(l){return T[l].s[sj.k]+' '+(x.t&&typeof x.t==='object'?(x.t[l]||''):(x.t||T[l].h[x.k]))}).join(' ')));
+  var bd=x.c?(x._bt||(x._bt=uniq(toks(plain(x.c.join(' ')))))):[];var sc=0;
+  ws.forEach(function(w){if(tt.some(function(t){return near(w,t)}))sc+=3;if(bd.some(function(t){return near(w,t)}))sc+=1});
+  if(sc)res.push({s:si,x:x,sc:sc})})});
+ res.sort(function(a,b){return b.sc-a.sc});return res.slice(0,3)}
+function showBody(x){var b=$('mBody');b.innerHTML='';
+ if(x.c){if(lang!=='ar'){var n=document.createElement('p');n.className='sub';n.textContent=tx('arOnly');b.appendChild(n)}
+  x.c.forEach(function(h,i){var d=document.createElement('div');d.className='pg';d.innerHTML=h+'<div class="pn">'+(i+1)+' / '+x.c.length+'</div>';b.appendChild(d)})}
+ else if(x.a){var w=document.createElement('div');w.className='pdfbox';var ld=document.createElement('div');ld.className='ld';ld.innerHTML='<i class="spin"></i><span></span>';var ls=ld.querySelector('span');ls.textContent=tx('loadingPdf');var fr=document.createElement('iframe');fr.src=x.a;fr.title=ht(x);fr.onload=function(){ld.classList.add('hide')};w.appendChild(ld);w.appendChild(fr);b.appendChild(w);setTimeout(function(){if(!ld.classList.contains('hide'))ls.textContent=tx('slowPdf')},8000)}
+ else{var p=document.createElement('p');p.textContent=tx('noFile');b.appendChild(p)}}
+function openH(si,x){markRead(si,x);$('mTitle').textContent=ht(x);$('mMeta').textContent=sn(data[si])+' · '+tx('pages').replace('{n}',x.p);showBody(x);$('modal').classList.remove('hide');$('modal').querySelector('.wide').scrollTop=0}
+var HCSS='body{font-family:Tahoma,Arial,sans-serif;margin:0;background:#eee;color:#111;line-height:1.9;font-size:16px}.pg{box-sizing:border-box;width:210mm;min-height:297mm;margin:10px auto;padding:16mm;background:#fff;page-break-after:always}.pg:last-child{page-break-after:auto}h3{margin:0 0 10px;color:#3730a3;border-bottom:3px solid #6366f1;padding-bottom:6px}h4{margin:14px 0 4px}.m{direction:ltr;unicode-bidi:isolate;display:inline-block}.ex{background:#eef2ff;border-right:4px solid #6366f1;padding:6px 10px;border-radius:6px}.sol{background:#ecfdf5;border:1px solid #10b981;padding:8px 12px;border-radius:8px;margin-top:12px}.tb{border-collapse:collapse;width:100%}.tb td,.tb th{border:1px solid #999;padding:5px 8px;text-align:center}.tb th{background:#e0e7ff}.bar{text-align:center;padding:10px}.bar button{font:inherit;padding:8px 20px;border:0;border-radius:8px;background:#4f46e5;color:#fff;cursor:pointer}.pn{text-align:center;color:#666;font-size:13px;margin-top:10px}@media print{body{background:#fff}.bar{display:none}.pg{margin:0;width:auto;min-height:0;padding:0}}@page{size:A4;margin:14mm}';
+function fileHtml(x){return '<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>'+esc(ht(x))+'</title><style>'+HCSS+'</style></head><body><div class="bar"><button onclick="window.print()">🖨️ طباعة / Print</button></div>'+x.c.map(function(h,i){return '<div class="pg">'+h+'<div class="pn">'+(i+1)+' / '+x.c.length+'</div></div>'}).join('')+'</body></html>'}
+var dlS=null;
+async function getDl(){if(dlS)return dlS;try{dlS=window.claude?await window.claude.use('downloads'):null}catch(e){dlS=null}return dlS}
+function dl(x){var a=document.createElement('a');
+ if(x.c){a.href=URL.createObjectURL(new Blob([fileHtml(x)],{type:'text/html'}));a.download='handout-'+x.k+'.html';toast(tx('dlHint'))}
+ else if(x.a){a.href=x.d||x.a;a.download='';if(x.d)a.target='_blank'}
+ else{toast(tx('noFile'));return}
+ document.body.appendChild(a);a.click();a.remove()}
+function err2(e){return (e&&e.code==='not_granted'?tx('needPerm'):tx('errG'))+(e&&e.code?' ['+e.code+']':'')}
+function ctxOf(list){return list.filter(function(r){return r.x.c}).map(function(r){return '['+ht(r.x)+']\n'+plain(r.x.c.join(' '))}).join('\n\n').slice(0,9000)}
+$('tipNext').onclick=function(){tipIdx++;showTip()};
+$('ask').onclick=async function(){
+ var q=$('q').value.trim();if(!q)return;
+ var m=search(q),mb=$('matches');mb.innerHTML='';
+ var lab=document.createElement('b');lab.textContent=m.length?tx('found'):tx('noMatch');mb.appendChild(lab);
+ m.forEach(function(r){var b=document.createElement('button');b.className='opt';b.textContent=sn(data[r.s])+' – '+ht(r.x);b.onclick=function(){openH(r.s,r.x)};mb.appendChild(b)});
+ var s=await getS();if(!s){$('ans').textContent='';return}
+ $('ans').textContent=tx('thinking');var cx=ctxOf(m);
+ try{
+  var r=await s('You are a study assistant inside a handouts website for students. Reply in '+LN[lang]+', simply and briefly. Handouts on the site:\n'+catalog()+(cx?'\n\nText of the most relevant handouts (answer from it when possible and say which handout it comes from):\n'+cx:'\n\nThe contents of these handouts are not loaded, so rely on titles and general knowledge and never invent page numbers.')+'\n\nStudent question: '+q,{cache:false,onText:function(o){$('ans').textContent=o.text}});
+  $('ans').textContent=r.text;
+ }catch(e){$('ans').textContent=err2(e)}
+};
+$('gen').onclick=async function(){
+ if(!read.length){toast(tx('readFirst'));return}
+ var s=await getS();if(!s){$('quiz').textContent=tx('noAssist');return}
+ $('quiz').textContent=tx('quizPrep');var cx=ctxOf(read);
+ try{
+  var arr=await s.json('Create 5 multiple-choice questions in '+LN[lang]+' for a student who read only these handouts: '+read.map(function(r){return sn(data[r.s])+' - '+ht(r.x)}).join(', ')+'. '+(cx?'Base the questions on this text:\n'+cx+'\n':'The handout contents are not loaded, so rely on their titles and your general knowledge of the curriculum. ')+'Return JSON only: an array of objects {q, options:[4 strings], answer: index 0-3 of the correct option, why: a short explanation}.',{cache:false});
+  if(Array.isArray(arr)&&arr.length)showQuiz(arr);else $('quiz').textContent=tx('errG');
+ }catch(e){$('quiz').textContent=err2(e)}
+};
+function sc(){var h=document.querySelector('.hero').offsetHeight;var o=(window.scrollY-h*.25)/(h*.5);$('blur').style.opacity=Math.max(0,Math.min(1,o))}
+window.addEventListener('scroll',sc,{passive:true});sc();
+
+T.ar.assistant='البحث في الملازم';T.ckb.assistant='گەڕان لە مەلزەمەکان';T.en.assistant='Search handouts';
+T.ar.askHint='اكتب كلمة أو سؤالًا وأدلّك على الملزمة المناسبة.';T.ckb.askHint='وشەیەک یان پرسیارێک بنووسە و ڕێنماییت دەکەم بۆ مەلزەمەی گونجاو.';T.en.askHint='Type a word or a question and I will point you to the right handout.';
+T.ar.send='بحث';T.ckb.send='گەڕان';T.en.send='Search';
+var admin2=false,admCode='',ADM_ON=typeof ADMIN_URL!=='undefined'&&!!ADMIN_URL;
+function addT(k,a,c,e){T.ar[k]=a;T.ckb[k]=c;T.en[k]=e}
+addT('adminLogin','🔑 دخول المشرف','🔑 چوونەژوورەوەی بەڕێوەبەر','🔑 Admin login');
+addT('logout','🚪 خروج المشرف','🚪 دەرچوونی بەڕێوەبەر','🚪 Admin logout');
+addT('codePh','رمز المشرف','کۆدی بەڕێوەبەر','Admin code');
+addT('enter','دخول','چوونەژوورەوە','Enter');
+addT('codeBad','الرمز غير صحيح','کۆدەکە هەڵەیە','Incorrect code');
+addT('locked','محاولات خاطئة كثيرة، انتظر 15 دقيقة','هەوڵی هەڵەی زۆر، ١٥ خولەک چاوەڕێ بکە','Too many wrong attempts, wait 15 minutes');
+addT('netErr','تعذر الاتصال بالخادم','پەیوەندی بە سێرڤەرەوە نەکرا','Could not reach the server');
+addT('uploading','جاري رفع الملزمة...','خەریکی بارکردنی مەلزەمەکەیە...','Uploading the handout...');
+addT('tooBig','الملف أكبر من 12 ميغابايت','فایلەکە لە ١٢ مێگابایت گەورەترە','The file is larger than 12 MB');
+addT('onlyPdf','اختر ملف PDF','فایلی PDF هەڵبژێرە','Choose a PDF file');
+function errMsg(r){var e=r&&r.error;return e==='bad'?tx('codeBad'):e==='locked'?tx('locked'):e==='net'?tx('netErr'):e==='toobig'?tx('tooBig'):e==='notpdf'||e==='nofile'?tx('onlyPdf'):tx('errG')+(e?' ['+e+']':'')}
+async function api(b){try{var r=await fetch(ADMIN_URL,{method:'POST',body:JSON.stringify(Object.assign({code:admCode},b))});return await r.json()}catch(e){return {ok:false,error:'net'}}}
+function updAdm(){$('admSec').classList.toggle('hide',!ADM_ON);$('admOpen').textContent=admin2?tx('logout'):tx('adminLogin');$('adminBtn').classList.toggle('hide',!admin2);if(!admin2)$('adminBox').classList.add('hide');if(cur!==null)render()}
+var _al=applyLang;applyLang=function(){_al();updAdm()};
+$('admOpen').onclick=function(){if(admin2){admin2=false;admCode='';updAdm()}else $('admBox').classList.toggle('hide')};
+$('admGo').onclick=async function(){admCode=$('admCode').value;$('admGo').disabled=true;var r=await api({action:'check'});$('admGo').disabled=false;if(r.ok){admin2=true;$('admCode').value='';$('admBox').classList.add('hide');$('set').classList.add('hide');updAdm()}else{admCode='';toast(errMsg(r))}};
+$('admCode').onkeydown=function(e){if(e.key==='Enter')$('admGo').click()};
+addT('assistant','مساعد الدراسة','یاریدەدەری خوێندن','Study Assistant');
+addT('askHint','اسألني عن أي درس، أو اطلب مني أختبرك. مثال: «اختبرني بالرياضيات».','لەبارەی هەر وانەیەکەوە بپرسە، یان داوا بکە تاقیت بکەمەوە. نموونە: «تاقیم بکەرەوە لە بیرکاری».','Ask me about any lesson, or ask me to quiz you. Example: “Quiz me on math”.');
+addT('chatLimit','وصلت للحد المسموح حاليًا، جرّب بعد قليل.','گەیشتیتە سنووری ڕێگەپێدراو، دواتر هەوڵبدەرەوە.','You have reached the current limit, please try again later.');
+var hist=[],aiOff=!ADM_ON,cid=(function(){try{var v=localStorage.getItem('cid');if(!v){v=Math.random().toString(36).slice(2)+Date.now().toString(36);localStorage.setItem('cid',v)}return v}catch(e){return 'x'+Math.random().toString(36).slice(2)}})();
+function bubble(c,t){var d=document.createElement('div');d.className='bb '+c;d.textContent=t;$('log').appendChild(d);d.scrollIntoView({block:'nearest'});return d}
+function showMatches(q,fb){var m=search(q),mb=$('matches');mb.innerHTML='';if(!m.length&&!fb)return m;
+ var lab=document.createElement('b');lab.textContent=m.length?tx('found'):tx('noMatch');mb.appendChild(lab);
+ if(m.length)m.forEach(function(r){var b=document.createElement('button');b.className='opt';b.textContent=sn(data[r.s])+' – '+ht(r.x);b.onclick=function(){openH(r.s,r.x)};mb.appendChild(b)});
+ else data.forEach(function(sj,k){var b=document.createElement('button');b.className='opt';b.textContent=sn(sj)+' ('+hv(sj).length+')';b.onclick=function(){$('ai').classList.add('hide');open_(k)};mb.appendChild(b)});
+ return m}
+function chatErr(e){return e==='ratelimit'||e==='daily'||e==='ai_429'?tx('chatLimit'):e==='net'?tx('netErr'):tx('errG')+' ['+e+']'}
+$('ask').onclick=async function(){
+ var q=$('q').value.trim();if(!q)return;$('q').value='';
+ var m=showMatches(q,aiOff);if(aiOff)return;
+ bubble('u',q);var b=bubble('a',tx('thinking'));hist.push({role:'user',content:q});
+ var cx=ctxOf(m),r;
+ try{var rs=await fetch(ADMIN_URL,{method:'POST',body:JSON.stringify({action:'chat',cid:cid,lang:lang,ctx:'Handouts on the site:\n'+catalog()+(cx?'\n\nText of relevant handouts:\n'+cx:''),messages:hist.slice(-10)})});r=await rs.json()}catch(e){r={ok:false,error:'net'}}
+ if(r.ok){b.textContent=r.text;hist.push({role:'assistant',content:r.text})}
+ else{hist.pop();if(r.error==='noai'){aiOff=true;b.previousSibling&&b.previousSibling.remove();b.remove();showMatches(q,true)}else b.textContent=chatErr(r.error)}
+};
+addT('stuCard','بطاقة الطالب','کارتی خوێندکار','Student card');
+addT('stuName','اسم الطالب','ناوی خوێندکار','Student name');
+addT('stuGrade','الصف','پۆل','Grade');
+addT('stuSection','الشعبة','هۆبە','Section');
+addT('stuSchool','المدرسة','قوتابخانە','School');
+addT('stuPartners','المشاركون معه','هاوبەشەکانی','Worked with');
+addT('stuP','اسم المشارك','ناوی هاوبەش','Partner name');
+addT('save','حفظ','پاشەکەوتکردن','Save');
+addT('addCard','👤 إضافة بطاقة الطالب','👤 زیادکردنی کارتی خوێندکار','👤 Add student card');
+addT('saved','تم الحفظ','پاشەکەوت کرا','Saved');
+$('mX').onclick=function(){$('modal').classList.add('hide')};
+['modal'].forEach(function(id){$(id).addEventListener('click',function(e){if(e.target.id===id)$(id).classList.add('hide')})});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){['modal','ai','set'].forEach(function(i){$(i).classList.add('hide')})}});
+document.addEventListener('click',function(e){if(!e.target.closest('#ai,#fab,#set,#gear')){$('ai').classList.add('hide');$('set').classList.add('hide')}},true);
+var _oh=openH;openH=function(a,b){_oh(a,b);$('ai').classList.add('hide')};
+addT('stuTeacher','اسم المعلم','ناوی مامۆستا','Teacher name');
+addT('gradeNote','ملاحظة: الصفوف (الرابع والخامس والسادس) كلها علمي، وليست أدبي.','تێبینی: پۆلەکان (چوارەم، پێنجەم و شەشەم) هەموویان زانستین، نەک ئەدەبی.','Note: all grades (4th, 5th and 6th) are the scientific branch, not literary.');
+addT('gradeQ','أي صف أنت؟','تۆ لە کام پۆلیت؟','Which grade are you in?');
+addT('gradeHint','نعرض لك ملازم صفك. تقدر تغيّره من الإعدادات.','مەلزەمەکانی پۆلەکەت پیشان دەدەین. دەتوانیت لە ڕێکخستنەکان بیگۆڕیت.','We show you your grade’s handouts. You can change this in Settings.');
+addT('guestBtn','أكمل كضيف','وەک میوان بەردەوام بە','Continue as guest');
+addT('allGrades','كل الصفوف','هەموو پۆلەکان','All grades');
+addT('loadingPdf','جاري تحميل الملزمة...','خەریکی بارکردنی مەلزەمەکەیە...','Loading the handout...');
+addT('slowPdf','تأخر التحميل؟ اضغط «فتح بنافذة جديدة» بالأعلى','درەنگ بوو؟ کلیک لە «کردنەوە لە پەنجەرەیەکی نوێ» بکە','Taking long? Press “Open in new tab” above');
+addT('openTab','↗ فتح بنافذة جديدة','↗ کردنەوە لە پەنجەرەیەکی نوێ','↗ Open in new tab');
+var BETA=/[?&]beta=1/.test(location.search)||(typeof GRADES_ON!=='undefined'&&!!GRADES_ON);
+var GRADES=[{k:'g4',ar:'الرابع الإعدادي',ckb:'چوارەمی ئامادەیی',en:'4th Preparatory'},{k:'g5',ar:'الخامس الإعدادي',ckb:'پێنجەمی ئامادەیی',en:'5th Preparatory'},{k:'g6',ar:'السادس الإعدادي',ckb:'شەشەمی ئامادەیی',en:'6th Preparatory'}];
+var myGrade='';try{myGrade=localStorage.getItem('grade')||''}catch(e){}
+function gname(g){return g[lang]||g.ar}
+function gradeKey(v){v=String(v||'').trim().toLowerCase();if(!v)return '';var k='';GRADES.forEach(function(g){if(g.k===v||[g.ar,g.ckb,g.en].some(function(n){return n.toLowerCase()===v}))k=g.k});return k}
+function vis(x){return !BETA||admin2||!myGrade||myGrade==='guest'||!x.g||x.g===myGrade}
+function hv(sj){return sj.h.filter(vis)}
+function setGrade(k){myGrade=k;try{localStorage.setItem('grade',k)}catch(e){}$('gradeModal').classList.add('hide');buildGrades();$('matches').innerHTML='';home();if(cur!==null){setSTitle();render()}}
+function buildGrades(){
+ var sg=$('gradeSeg'),gb=$('gradeBtns');sg.innerHTML='';gb.innerHTML='';
+ GRADES.concat([{k:'guest'}]).forEach(function(g){
+  var lb=g.k==='guest'?tx('guestBtn'):gname(g);
+  var b=document.createElement('button');b.textContent=lb;b.className=myGrade===g.k?'on':'';b.onclick=function(){setGrade(g.k)};sg.appendChild(b);
+  var b2=document.createElement('button');b2.className='btn'+(g.k==='guest'?' ghost':'');b2.style.cssText='display:block;width:100%;margin:8px 0;padding:12px';b2.textContent=lb;b2.onclick=function(){setGrade(g.k)};gb.appendChild(b2)});
+ var ns=$('nGrade'),cv=ns.value;ns.innerHTML='';var o0=document.createElement('option');o0.value='';o0.textContent=tx('allGrades');ns.appendChild(o0);
+ GRADES.forEach(function(g){var o=document.createElement('option');o.value=g.k;o.textContent=gname(g);ns.appendChild(o)});ns.value=cv}
+var _al2=applyLang;applyLang=function(){_al2();buildGrades();$('gradeSec').classList.toggle('hide',!BETA)};
+if(BETA&&!myGrade)$('gradeModal').classList.remove('hide');
+var _oh2=openH;openH=function(si,x){_oh2(si,x);$('mSub').textContent=sn(data[si]);var ac=$('mActs');ac.innerHTML='';
+ var d=document.createElement('button');d.className='btn';d.textContent=tx('download');d.onclick=function(){dl(x)};ac.appendChild(d);
+ if(x.a){var o=document.createElement('a');o.className='btn ghost';o.textContent=tx('openTab');o.href=x.a;o.target='_blank';o.rel='noopener';ac.appendChild(o)}
+ $('rbar').classList.toggle('hide',!!x.a);$('rprog').style.width='0'};
+$('modal').querySelector('.wide').addEventListener('scroll',function(){var e=this,m=e.scrollHeight-e.clientHeight;$('rprog').style.width=(m>0?e.scrollTop/m*100:0)+'%'});
+addT('madeBy','من عمل','لە کاری','Made by');
+addT('gradeLbl','الصف','پۆل','Grade');
+addT('stuNameVal','محمد أري فارس','محمد أري فارس','محمد أري فارس');
+addT('stuGradeVal','10 د','10 د','10 D');
+addT('schoolName','ئازادي للبنين','ئازادی کوڕان','Azadi for Boys');
+function fillBy(){var n=tx('madeBy')+' : '+tx('stuNameVal'),g=tx('gradeLbl')+' : '+tx('stuGradeVal');
+ $('byName').textContent=n;$('byGrade').textContent=g;$('fBy').textContent=n+'  ·  '+g;$('fSchool').textContent=tx('schoolName')}
+var _al3=applyLang;applyLang=function(){_al3();fillBy()};
+async function delH(x){var r=await api({action:'delete',id:x.id});if(r.ok){data.forEach(function(sj){sj.h=sj.h.filter(function(z){return z!==x})});home();if(cur!==null)render()}else toast(errMsg(r))}
+$('addBtn').onclick=async function(){
+ var ti=$('nTitle').value.trim(),f=$('nFile').files[0];
+ if(!ti){toast(tx('needTitle'));return}
+ if(!f||!/\.pdf$/i.test(f.name)){toast(tx('onlyPdf'));return}
+ if(f.size>12*1024*1024){toast(tx('tooBig'));return}
+ $('addBtn').disabled=true;toast(tx('uploading'));
+ var b64;try{b64=await new Promise(function(res,rej){var fr=new FileReader();fr.onload=function(){res(String(fr.result).split(',')[1])};fr.onerror=rej;fr.readAsDataURL(f)})}catch(e){$('addBtn').disabled=false;toast(tx('errG'));return}
+ var tk=$('nTitleK').value.trim(),te=$('nTitleE').value.trim(),pg=parseInt($('nPages').value)||0;
+ var r=await api({action:'add',subject:data[cur].k,title_ar:ti,title_ckb:tk,title_en:te,pages:pg,grade:$('nGrade').value,fileData:b64});
+ $('addBtn').disabled=false;
+ if(!r.ok){toast(errMsg(r));return}
+ addH([{sub:data[cur].k,t:{ar:ti,ckb:tk||ti,en:te||ti},p:pg,drive:r.id,g:$('nGrade').value,rem:true}],3000+data[cur].h.length);
+ ['nTitle','nTitleK','nTitleE','nPages','nFile'].forEach(function(i){$(i).value=''});
+ render();home();toast(tx('added'))};
+function addH(list,off){list.forEach(function(h,i){var sj=data.filter(function(z){return z.k===h.sub})[0];if(sj)sj.h.push({k:'f'+(off+i),t:h.t,p:h.p||0,g:h.g||'',id:h.rem?h.drive:null,a:h.drive?'https://drive.google.com/file/d/'+h.drive+'/preview':h.file,d:h.drive?'https://drive.google.com/uc?export=download&id='+h.drive:null})})}
+function csvRows(t){var r=[],row=[],f='',q=false;for(var i=0;i<t.length;i++){var c=t[i];if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}else if(c==='"')q=true;else if(c===','){row.push(f);f=''}else if(c==='\n'||c==='\r'){if(c==='\r'&&t[i+1]==='\n')i++;row.push(f);r.push(row);row=[];f=''}else f+=c}if(f||row.length){row.push(f);r.push(row)}return r}
+function subjKey(v){v=(v||'').trim().toLowerCase();var k=null;data.forEach(function(sj){if(sj.k===v)k=sj.k;Object.keys(T).forEach(function(l){if((T[l].s[sj.k]||'').toLowerCase()===v)k=sj.k})});return k}
+function fileId(v){v=(v||'').trim();var m=v.match(/\/d\/([\w-]+)/)||v.match(/[?&]id=([\w-]+)/);return m?m[1]:v}
+addH(typeof HANDOUTS!=='undefined'?HANDOUTS:[],0);
+function loadRows(rows){var list=[];rows.forEach(function(c){var k=subjKey(c[0]),ti=String(c[1]||'').trim();if(!k||!ti)return;list.push({sub:k,t:{ar:ti,ckb:String(c[2]||'').trim()||ti,en:String(c[3]||'').trim()||ti},p:parseInt(c[4])||0,drive:fileId(String(c[5]||''))||null,g:gradeKey(c[6]),rem:true})});addH(list,1000);home();if(cur!==null&&!$('subject').classList.contains('hide'))render()}
+var LIST=(typeof SHEET_URL!=='undefined'&&SHEET_URL)?SHEET_URL:(ADM_ON?ADMIN_URL+'?action=list':'');
+if(LIST){fetch(LIST).then(function(r){return r.text()}).then(function(t){var rows;try{var jj=JSON.parse(t);rows=jj.rows||[];}catch(e){rows=csvRows(t).slice(1)}loadRows(rows)}).catch(function(){})}
+setTheme(theme);applyLang();
+</script>
+</body>
+</html>
